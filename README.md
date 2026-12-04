@@ -122,16 +122,6 @@ Un modèle n'a de valeur que s'il tourne. Ces projets montrent que je peux aller
 
 ---
 
-<p align="center">
-  <a href="https://streak-stats.demolab.com/">
-    <img
-      src="https://streak-stats.demolab.com/?user=elm-as&theme=dark&background=0D1117&border=30363D&ring=38BDF8&fire=10B981&currStreakNum=F8FAFC&sideNums=F8FAFC&currStreakLabel=38BDF8&sideLabels=94A3B8&dates=64748B&mode=daily&locale=fr&card_width=495"
-      alt="GitHub Streak"
-      width="60%"
-    />
-  </a>
-</p>
-
 <div align="center">
 
 <picture>
