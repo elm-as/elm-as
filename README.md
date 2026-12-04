@@ -3,165 +3,126 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-  <img src="./assets/hero-dark.svg" alt="Elmas Tresor Oulobo - From Data to Systems" width="100%" />
+  <img src="./assets/hero-dark.svg" alt="Elmas Tresor Oulobo, From Data to Systems" width="100%" />
 </picture>
-
-<br/><br/>
 
 <a href="https://elmas.solutions">
-  <img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=600&size=18&duration=3200&pause=1100&color=38BDF8&center=true&vCenter=true&width=820&lines=From+Data+to+Systems+-+Rigueur+architecturale+%26+logiciels+souverains;15+syst%C3%A8mes+Data+Science+valid%C3%A9s+sans+fuite+(PyTorch+%E2%80%A2+LightGBM+%E2%80%A2+DuckDB);Kova+%E2%80%A2+OpenStats+%E2%80%A2+Daloa+Market+(Google+Play)+%E2%80%A2+LSFB+Live;Moteurs+natifs+%26+S%C3%A9curit%C3%A9+%7C+Rust+%E2%80%A2+C%2B%2B17+OpenGL+%E2%80%A2+Go+1.24" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=600&size=18&duration=3200&pause=1100&color=38BDF8&center=true&vCenter=true&width=820&lines=From+Data+to+Systems+-+Rigueur+architecturale+%26+logiciels+souverains;25+syst%C3%A8mes+Data+Science+valid%C3%A9s+hors-temps+et+sans+fuite;Risque+bancaire+%3A+B%C3%A2le%2C+IFRS+9%2C+stress+tests%2C+LCB-FT;Daloa+Market+(Google+Play)+%E2%80%A2+OpenStats+%E2%80%A2+LSFB+Live" alt="Typing SVG" />
 </a>
 
-<p align="center">
-  <a href="https://elmas.solutions"><img src="https://img.shields.io/badge/Portfolio-elmas.solutions-0F1419?style=for-the-badge&logo=vercel&logoColor=white&labelColor=161B22" alt="Portfolio ElmasCore" /></a>&nbsp;
+<p>
+  <a href="https://elmas.solutions"><img src="https://img.shields.io/badge/Portfolio-elmas.solutions-0F1419?style=for-the-badge&logo=vercel&logoColor=white&labelColor=161B22" alt="Portfolio" /></a>&nbsp;
   <a href="https://www.linkedin.com/in/elmas-dev"><img src="https://img.shields.io/badge/LinkedIn-elmas--dev-0077B5?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=161B22" alt="LinkedIn" /></a>&nbsp;
-  <a href="mailto:elmastresoroulobo@gmail.com"><img src="https://img.shields.io/badge/Email-elmastresoroulobo%40gmail.com-0F5132?style=for-the-badge&logo=gmail&logoColor=white&labelColor=161B22" alt="Email" /></a>&nbsp;
-  <a href="https://play.google.com/store/apps/details?id=com.daloamarket.app"><img src="https://img.shields.io/badge/Daloa_Market-Google_Play-38BDF8?style=for-the-badge&logo=googleplay&logoColor=0B0F17&labelColor=161B22" alt="Daloa Market sur Google Play" /></a>
+  <a href="mailto:elmastresoroulobo@gmail.com"><img src="https://img.shields.io/badge/Email-me_contacter-0F5132?style=for-the-badge&logo=gmail&logoColor=white&labelColor=161B22" alt="Email" /></a>
 </p>
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=elm-as&label=VUES%20PROFIL&style=flat-square&color=0F5132&labelColor=161B22" alt="Profile Views" />&nbsp;
-  <a href="https://github.com/elm-as?tab=followers"><img src="https://img.shields.io/github/followers/elm-as?style=flat-square&logo=github&logoColor=white&label=FOLLOWERS&color=38BDF8&labelColor=161B22" alt="Followers" /></a>&nbsp;
-  <img src="https://img.shields.io/badge/Charte-ELMAS.md-0F1419?style=flat-square&labelColor=161B22" alt="Charte ELMAS.md" />
-</p>
-
-<br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/pipeline-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pipeline-light.svg" />
-  <img src="./assets/pipeline-dark.svg" alt="Pipeline From Data to Systems" width="100%" />
-</picture>
 
 </div>
 
 ---
 
-## Profil & Charte d'Ingénierie
+## À propos
 
-```python
-from dataclasses import dataclass
-
-@dataclass(frozen=True)
-class ElmasTresorOulobo:
-    studio: str       = "ElmasCore - From Data to Systems"
-    role: str         = "Architecte Systèmes, Data Scientist & Software Engineer"
-    location: str     = "Abidjan / Daloa, Côte d'Ivoire (Open to Remote)"
-    degrees: tuple    = (
-        "Licence en Modélisation Statistique - UJLoG (Daloa)",
-        "Master Data Science & IA - Université Rennes 2",
-    )
-    flagships: tuple  = ("DataScience Hub (15 dépôts)", "Kova", "OpenStats", "Daloa Market", "LSFB Live", "Kiln")
-    core_stack: tuple = ("Python", "TypeScript", "Rust", "C++17", "Go", "Flutter", "PostgreSQL RLS", "DuckDB")
-    email: str        = "elmastresoroulobo@gmail.com"
-    charter: tuple    = (
-        "Données propres et validation sans fuite avant toute modélisation",
-        "Architecture par domaine métier, fonctions pures,
-        "Sécurité appliquée en base (PostgreSQL RLS) et zéro secret exposé côté client",
-    )
-```
-
----
-
-## Projets Phares
-
-<div align="center">
+Data scientist et développeur, basé en Côte d'Ivoire (Abidjan / Daloa), ouvert au remote. Je construis deux types de choses : des **études de données reproductibles**, surtout en risque bancaire et réglementaire, et des **produits logiciels utilisés en production**.
 
 <table>
 <tr>
-<td width="50%">
-  <a href="https://github.com/elm-as/DataScience">
-    <img src="https://github-readme-stats-eight-sable.vercel.app/api/pin/?username=elm-as&repo=DataScience&theme=tokyonight&hide_border=false&border_color=30363D&bg_color=161B22&title_color=38BDF8" width="100%" alt="DataScience Hub" />
-  </a>
+<td width="50%" valign="top">
+
+**Ce que je fais**
+- Modèles de risque : faillites bancaires, VaR / ES, PD et IFRS 9, LGD, blanchiment
+- Applications web et mobile, de la base de données au store
+- Outils d'analyse statistique en local
+
 </td>
-<td width="50%">
-  <a href="https://github.com/elm-as/Kova">
-    <img src="https://github-readme-stats-eight-sable.vercel.app/api/pin/?username=elm-as&repo=Kova&theme=tokyonight&hide_border=false&border_color=30363D&bg_color=161B22&title_color=38BDF8" width="100%" alt="Kova" />
-  </a>
-</td>
-</tr>
-<tr>
-<td width="50%">
-  <a href="https://github.com/elm-as/OpenStats">
-    <img src="https://github-readme-stats-eight-sable.vercel.app/api/pin/?username=elm-as&repo=OpenStats&theme=tokyonight&hide_border=false&border_color=30363D&bg_color=161B22&title_color=38BDF8" width="100%" alt="OpenStats" />
-  </a>
-</td>
-<td width="50%">
-  <a href="https://github.com/elm-as/DaloaMarket-App">
-    <img src="https://github-readme-stats-eight-sable.vercel.app/api/pin/?username=elm-as&repo=DaloaMarket-App&theme=tokyonight&hide_border=false&border_color=30363D&bg_color=161B22&title_color=38BDF8" width="100%" alt="DaloaMarket-App" />
-  </a>
-</td>
-</tr>
-<tr>
-<td width="50%">
-  <a href="https://github.com/elm-as/lsfb-live">
-    <img src="https://github-readme-stats-eight-sable.vercel.app/api/pin/?username=elm-as&repo=lsfb-live&theme=tokyonight&hide_border=false&border_color=30363D&bg_color=161B22&title_color=38BDF8" width="100%" alt="lsfb-live" />
-  </a>
-</td>
-<td width="50%">
-  <a href="https://github.com/elm-as/Kiln">
-    <img src="https://github-readme-stats-eight-sable.vercel.app/api/pin/?username=elm-as&repo=Kiln&theme=tokyonight&hide_border=false&border_color=30363D&bg_color=161B22&title_color=38BDF8" width="100%" alt="Kiln" />
-  </a>
-</td>
-</tr>
-<tr>
-<td width="50%">
-  <a href="https://github.com/elm-as/NetSentinel">
-    <img src="https://github-readme-stats-eight-sable.vercel.app/api/pin/?username=elm-as&repo=NetSentinel&theme=tokyonight&hide_border=false&border_color=30363D&bg_color=161B22&title_color=38BDF8" width="100%" alt="NetSentinel" />
-  </a>
-</td>
-<td width="50%">
-  <a href="https://github.com/elm-as/ElmasCore">
-    <img src="https://github-readme-stats-eight-sable.vercel.app/api/pin/?username=elm-as&repo=ElmasCore&theme=tokyonight&hide_border=false&border_color=30363D&bg_color=161B22&title_color=38BDF8" width="100%" alt="ElmasCore" />
-  </a>
+<td width="50%" valign="top">
+
+**Comment je travaille**
+- Validation hors-temps et sans fuite avant de publier un chiffre
+- Données publiques et pipeline relançable en une commande
+- Limites écrites noir sur blanc dans chaque README
+
 </td>
 </tr>
 </table>
 
+**Formation :** Licence Modélisation Statistique (UJLoG, Daloa) · Master Data Science & IA (Université Rennes 2)
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/pipeline-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pipeline-light.svg" />
+  <img src="./assets/pipeline-dark.svg" alt="Data Science, risque bancaire, produits en production" width="100%" />
+</picture>
+
 </div>
 
-| Système | Ce qu'il accomplit | Stack clé |
-|---|---|---|
-| **[DataScience Hub](https://github.com/elm-as/DataScience)** | **15 dépôts souverains** (fraude bancaire, profit crédit, churn ROI, survie NASA, clinique CDC, imagerie ResNet-18, inférence causale) | `Python` · `PyTorch` · `LightGBM` · `SHAP` |
-| **[Kova](https://github.com/elm-as/Kova)** | Plateforme double-face : **ATS IA B2B** + **Radar d'offres temps réel** (Emploi.ci, Educarriere, Remotive, Jobicy) & **Coach candidature Groq** | `React 19` · `TypeScript` · `Supabase RLS` · `Groq` |
-| **[OpenStats](https://github.com/elm-as/OpenStats)** | Studio d'analyse statistique et économétrique **100 % local** avec exécutable natif Windows (`v1.0.0-rc.2`) | `Python` · `DuckDB` · `SciPy` · `PyInstaller` |
-| **[Daloa Market & Delivery](https://play.google.com/store/apps/details?id=com.daloamarket.app)** | Marketplace mobile **en production sur Google Play**, logistique courses et séquestre transactionnel multi-tenant | `TypeScript` · `React` · `PostgreSQL RLS` · `Express` |
-| **[LSFB Live](https://github.com/elm-as/lsfb-live)** | Reconnaissance temps réel de la Langue des Signes (**81,1 % Top-1 / 95,8 % Top-5** sur 40 signeurs inconnus) + avatar cinématique | `Python 3.12` · `PyTorch` · `MediaPipe` · `BiStream-MSST` |
-| **[Kiln](https://github.com/elm-as/Kiln)** | Moteur natif **C++17 & OpenGL** pour rendu temps réel, pipelines shaders GLSL et scènes interactives | `C++17` · `OpenGL` · `GLSL` · `CMake` |
-| **[NetSentinel](https://github.com/elm-as/NetSentinel)** & **[GateShield](https://github.com/elm-as/GateShield)** | Sonde passive TCP/IP `.pcap` (Welford/Z-Score sans Cgo) et reverse-proxy défensif Token Bucket anti-Slowloris | `Go 1.24` · `TCP/IP` · `HTTP Proxy` |
-| **[ElmasCore](https://github.com/elm-as/ElmasCore)** | Portfolio architectural multi-onglets avec sculpture **WebGL 3D raymarchée**, SSG pré-rendu et registre Supabase | `React` · `TypeScript` · `WebGL GLSL` · `Tailwind` |
+---
+
+## Projets phares
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### [DataScience Hub](https://github.com/elm-as/DataScience)
+**25 études reproductibles** sur données publiques réelles : risque bancaire, fraude, santé, supply chain. Chaque dépôt a son protocole anti-fuite, ses tests et son dashboard.
+
+`Python` `LightGBM` `PyTorch` `statsmodels`
+
+</td>
+<td width="50%" valign="top">
+
+### [Daloa Market](https://play.google.com/store/apps/details?id=com.daloamarket.app)
+Marketplace mobile **en production sur Google Play** : annonces, livraison au dernier kilomètre et paiement sous séquestre.
+
+`TypeScript` `React` `PostgreSQL RLS` `Express`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [OpenStats](https://github.com/elm-as/OpenStats)
+Logiciel d'analyse statistique et économétrique **100 % local**, livré en exécutable Windows. Aucune donnée ne quitte la machine.
+
+`Python` `DuckDB` `SciPy` `PyInstaller`
+
+</td>
+<td width="50%" valign="top">
+
+### [LSFB Live](https://github.com/elm-as/lsfb-live)
+Reconnaissance de la langue des signes en temps réel : **81,1 % Top-1 / 95,8 % Top-5** sur 40 signeurs jamais vus pendant l'entraînement.
+
+`PyTorch` `MediaPipe` `Python 3.12`
+
+</td>
+</tr>
+</table>
+
+<sub>Aussi : [Kova](https://github.com/elm-as/Kova), ATS et radar d'offres d'emploi · [elmas.solutions](https://elmas.solutions), mon portfolio (React, Three.js).</sub>
 
 ---
 
-## Benchmarks Data Science & ML (`elm-as/DataScience`)
+## Data Science : sélection
 
-| Dépôt | Domaine & Jeu de données | Résultat hors-échantillon (zéro fuite) |
-|---|---|---|
-| **[PCCF](https://github.com/elm-as/PCCF)** | Fraude bancaire · 1 000 000 transactions (Kaggle S6E11) | **`0.95331 ROC-AUC`** *(Rang #26 · Top 2,0 %)* |
-| **[CCARP](https://github.com/elm-as/CCARP)** | Approbation crédit · 438k dossiers × 1,04M mois | **`0.9267 AUC`** · **`2,94 M€`** profit optimal |
-| **[BCCRI](https://github.com/elm-as/BCCRI)** | Churn bancaire · 10 000 clients (purge fuite `Complain`) | **`0.8694 AUC`** · **`+460 k€`** *(`342 %` ROI)* |
-| **[CHDCF](https://github.com/elm-as/CHDCF)** | Risque cardiaque · 246 022 adultes (CDC BRFSS 2022) | Calibration clinique & audit d'équité démographique |
-| **[Pneumonia](https://github.com/elm-as/Pneumonia)** | Radiographies thoraciques pédiatriques | **ResNet-18** calibré + explicabilité **Grad-CAM** |
-| **[ERGF](https://github.com/elm-as/ERGF)** · **[FINSG](https://github.com/elm-as/FINSG)** · **[CBMX](https://github.com/elm-as/CBMX)** | Énergie, Finance & RUL / Industrie | Séries temporelles sans fuite, embargo & intervalles conformes |
-| **[SCLDO](https://github.com/elm-as/SCLDO)** | Supply chain e-commerce · 96 470 commandes (Olist 9 tables) | **`0.7346 AUC`** hors-temps · falaise `1★` dès J+4 (`+46,2 pp`) |
-| **[HREOP](https://github.com/elm-as/HREOP)** | Réadmission hôpital 30j · 99 343 séjours (130 hôpitaux US) | **`+$4,42M`** d'économie HRRP (Top 15 %, GroupKFold patient) |
-| **[NIDSZ](https://github.com/elm-as/NIDSZ)** | Détection d'intrusions réseau · 257 673 flux (UNSW-NB15) | **`80,77 %` Recall @ 0,1 % FPR** · **`143k` flux/s** · audit zero-day |
-| **[AGCRS](https://github.com/elm-as/AGCRS)** | Rendements agricoles & climat · 101 pays (FAO / Banque Mondiale) | **`0.9658 R²`** hors-temps · intervalles conformes `89,8 %` |
+Les études les plus abouties du Hub. Chiffres mesurés hors-échantillon, sur une période postérieure à l'entraînement quand les données sont datées.
 
-<details>
-<summary><b>Voir l'écosystème complet (Rust, Sécurité, Art Génératif, EdTech)</b></summary>
+| Domaine | Étude | Question | Résultat clé |
+|---|---|---|---|
+| Banque | **[BSSTE](https://github.com/elm-as/BSSTE)** | Repérer les banques américaines qui vont faire faillite (FDIC, 588 faillites) | Z-Score **0,86 ROC-AUC** hors-temps 2015-2024 · un choc de +300 pb ramène le Tier 1 de SVB à **-0,8 %** |
+| Banque | **[MRVAR](https://github.com/elm-as/MRVAR)** | Quel modèle de VaR / ES tient 18 ans de marché, crises comprises ? | Seule la HS pondérée (BRW) évite la zone rouge de Bâle, avec **-10 %** de capital |
+| Banque | **[CRDPD](https://github.com/elm-as/CRDPD)** | Combien coûte un score crédit explicable, et que change IFRS 9 ? (307k dossiers) | Scorecard **Gini 0,52** vs LightGBM 0,56 · provisions **+12,5 %** avec le staging |
+| Fraude | **[AMLGM](https://github.com/elm-as/AMLGM)** | Détecter des circuits de blanchiment dans 5 millions de virements | **-88 %** de fausses alertes à détection égale face aux règles à seuil |
+| Fraude | **[PCCF](https://github.com/elm-as/PCCF)** | Fraude carte bancaire, 1 million de transactions (Kaggle S6E11) | **0,95331 ROC-AUC** · rang **#26** (top 2 %) |
+| Crédit | **[CCARP](https://github.com/elm-as/CCARP)** | Accorder une carte de crédit en maximisant le profit (438k dossiers) | **0,9267 AUC** · seuil fixé sur le profit : **2,94 M€** |
+| Santé | **[HREOP](https://github.com/elm-as/HREOP)** | Prévoir les réadmissions à 30 jours (130 hôpitaux US) | **+4,42 M$** de pénalités évitées en ciblant le top 15 % |
 
-<br/>
-
-- **Systèmes & Outils Rust / Go :** [Hydrogen](https://github.com/elm-as/Hydrogen) · [ESCode](https://github.com/elm-as/ESCode) · [elmasguard](https://github.com/elm-as/elmasguard) · [StatRAG](https://github.com/elm-as/StatRAG) *(RAG `pgvector` + Bootstrap 95 % CI)*
-- **Art Génératif & Simulations :** [4myHeart](https://github.com/elm-as/4myHeart) *(23 simulations physiques poétiques 9:16 en C & Python : SPH, Chladni, ondes de Lindblad, fractales)*
-- **EdTech & Plateformes :** [NerdsBattle](https://github.com/elm-as/NerdsBattle) & [NerdsBattle_app](https://github.com/elm-as/NerdsBattle_app) *(Flutter + service IA)* · [ISML](https://github.com/elm-as/ISML) · [GCMDL](https://github.com/elm-as/GCMDL) · [GGVCF](https://github.com/elm-as/GGVCF)
-
-</details>
+<sub>Les 18 autres études (dépôts, courbe des taux, LGD, distributeurs, énergie, climat...) sont dans le [Hub](https://github.com/elm-as/DataScience).</sub>
 
 ---
 
-## Stack Technique
+## Stack
 
 <div align="center">
 
@@ -171,7 +132,7 @@ class ElmasTresorOulobo:
 
 ---
 
-## Télémétrie & Activité GitHub
+## Activité GitHub
 
 <p align="center">
   <a href="https://streak-stats.demolab.com/">
@@ -188,24 +149,12 @@ class ElmasTresorOulobo:
   />
 </p>
 
-<p align="center">
-  <a href="https://github.com/elm-as">
-    <img
-      src="https://fabianocouto-activity-graph.vercel.app/graph/?username=elm-as&theme=react-dark&hide_border=true&bg_color=0D1117&color=C9D1D9&line=38BDF8&point=10B981&area=true"
-      alt="Courbe d'activité GitHub"
-      width="99%"
-    />
-  </a>
-</p>
-
----
-
 <div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
-  <img src="./assets/footer-dark.svg" alt="ElmasCore - From Data to Systems" width="100%" />
+  <img src="./assets/footer-dark.svg" alt="ElmasCore, From Data to Systems" width="100%" />
 </picture>
 
 </div>
