@@ -3,11 +3,11 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-  <img src="./assets/hero-dark.svg" alt="Elmas Tresor Oulobo, From Data to Systems" width="100%" />
+  <img src="./assets/hero-dark.svg" alt="Elmas Tresor Oulobo, Data Scientist risque bancaire" width="100%" />
 </picture>
 
 <a href="https://elmas.solutions">
-  <img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=600&size=18&duration=3200&pause=1100&color=38BDF8&center=true&vCenter=true&width=820&lines=From+Data+to+Systems+-+Rigueur+architecturale+%26+logiciels+souverains;25+syst%C3%A8mes+Data+Science+valid%C3%A9s+hors-temps+et+sans+fuite;Risque+bancaire+%3A+B%C3%A2le%2C+IFRS+9%2C+stress+tests%2C+LCB-FT;Daloa+Market+(Google+Play)+%E2%80%A2+OpenStats+%E2%80%A2+LSFB+Live" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=600&size=18&duration=3200&pause=1100&color=38BDF8&center=true&vCenter=true&width=820&lines=Data+Scientist+%3A+risque+de+cr%C3%A9dit%2C+march%C3%A9+et+LCB-FT;PD+%2F+LGD+%2F+ECL+IFRS+9+%E2%80%A2+VaR+%2F+ES+B%C3%A2le+%E2%80%A2+stress+tests;Mod%C3%A8les+valid%C3%A9s+hors-temps%2C+sans+fuite%2C+limites+%C3%A9crites" alt="Typing SVG" />
 </a>
 
 <p>
@@ -22,24 +22,28 @@
 
 ## À propos
 
-Data scientist et développeur, basé en Côte d'Ivoire (Abidjan / Daloa), ouvert au remote. Je construis deux types de choses : des **études de données reproductibles**, surtout en risque bancaire et réglementaire, et des **produits logiciels utilisés en production**.
+**Data Scientist spécialisé en risque bancaire.** Je construis des modèles de risque de crédit, de risque de marché et de lutte anti-blanchiment, avec le niveau de preuve qu'attend une équipe de validation : découpage hors-temps, calibration, backtests réglementaires et limites écrites.
+
+Basé en Côte d'Ivoire (Abidjan / Daloa), ouvert au remote.
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-**Ce que je fais**
-- Modèles de risque : faillites bancaires, VaR / ES, PD et IFRS 9, LGD, blanchiment
-- Applications web et mobile, de la base de données au store
-- Outils d'analyse statistique en local
+**Postes visés**
+- Modélisation risque de crédit (PD, LGD, ECL IFRS 9)
+- Validation de modèles / risque de modèle
+- Risque de marché et stress tests
+- Data science conformité (LCB-FT, fraude)
 
 </td>
 <td width="50%" valign="top">
 
-**Comment je travaille**
-- Validation hors-temps et sans fuite avant de publier un chiffre
-- Données publiques et pipeline relançable en une commande
-- Limites écrites noir sur blanc dans chaque README
+**Ma méthode**
+- Aucune donnée du futur dans l'entraînement, test dédié
+- Challenger explicable face au modèle performant
+- Tests réglementaires : Kupiec, Christoffersen, feux Bâle, PSI
+- Pipeline relançable en une commande sur données publiques
 
 </td>
 </tr>
@@ -47,106 +51,85 @@ Data scientist et développeur, basé en Côte d'Ivoire (Abidjan / Daloa), ouver
 
 **Formation :** Licence Modélisation Statistique (UJLoG, Daloa) · Master Data Science & IA (Université Rennes 2)
 
+---
+
+## Risque bancaire : trois études de référence
+
+### [CRDPD](https://github.com/elm-as/CRDPD) · Risque de crédit, PD et IFRS 9
+Chaîne complète d'un prêteur de détail sur **307 511 dossiers réels** (Home Credit, 17 M de lignes d'historique).
+- Scorecard WoE lisible par un comité de crédit (**Gini 0,52**, PSI 0,0002) face à un challenger LightGBM calibré (**Gini 0,56**)
+- Staging IFRS 9 : les prêts en Stage 2 font défaut **2,3 fois** plus souvent qu'en Stage 1
+- ECL à maturité : le staging augmente les provisions de **+12,5 %**, puis capital IRB détail
+
+`statsmodels` `LightGBM` `WoE / IV` `IFRS 9` `Bâle IRB`
+
+### [MRVAR](https://github.com/elm-as/MRVAR) · Risque de marché, VaR / ES et backtesting Bâle
+Cinq moteurs VaR 99 % / ES 97,5 % sur un portefeuille multi-actifs de 100 M$, **22 ans de prix**, prévision strictement hors-échantillon sur **4 683 jours** (2008 à 2025, crises comprises).
+- Tests de couverture Kupiec et Christoffersen, feux tricolores Bâle 2.5, test Z2 d'Acerbi-Székely sur l'ES
+- La simulation historique pondérée (BRW) est la seule à ne **jamais passer en zone rouge**
+- Elle demande **10 % de capital en moins** qu'une simulation historique simple
+
+`GARCH` `VaR / ES` `FRTB` `Bâle 2.5`
+
+### [BSSTE](https://github.com/elm-as/BSSTE) · Stress test et alerte précoce de faillite
+Supervision macro-prudentielle sur les **Call Reports FDIC** et **588 faillites bancaires** américaines.
+- Alerte de faillite à 8 trimestres : **0,86 ROC-AUC** hors-temps (entraîné sur 2008 à 2014, testé sur 2015 à 2024)
+- Choc de taux +300 pb sur le bilan (IRRBB) : **574 Md$** de pertes latentes pour le secteur fin 2022
+- Le même choc ramène le Tier 1 de SVB à **-0,8 %** : la banque est insolvable, comme en mars 2023
+- VAR(4) et fonctions de réponse pour relier hausse des Fed Funds et vague de faillites
+
+`FDIC` `FRED` `VAR / IRF` `CAMELS` `IRRBB`
+
+---
+
+## Autres études du Hub
+
+| Domaine | Étude | Résultat clé |
+|---|---|---|
+| LCB-FT | **[AMLGM](https://github.com/elm-as/AMLGM)** · circuits de blanchiment dans 5 M de virements | **-88 %** de fausses alertes à détection égale face aux règles à seuil |
+| Crédit | **[LGDIF](https://github.com/elm-as/LGDIF)** · perte en cas de défaut (LGD), 5 627 prêts LendingClub | ZOIB **MAE 0,065** hors-temps · ECL **+77 %** en scénario sévère |
+| Crédit | **[CCARP](https://github.com/elm-as/CCARP)** · octroi de carte de crédit, 438k dossiers | **0,9267 AUC** · seuil fixé sur le profit : **2,94 M€** |
+| Fraude | **[PCCF](https://github.com/elm-as/PCCF)** · fraude carte, 1 M de transactions | **0,95331 ROC-AUC** · rang **#26** (top 2 %) Kaggle |
+| Santé | **[HREOP](https://github.com/elm-as/HREOP)** · réadmissions à 30 jours, 130 hôpitaux | **+4,42 M$** de pénalités évitées en ciblant le top 15 % |
+
+<sub>Les 25 études (dépôts, courbe des taux, distributeurs, énergie, climat...) sont réunies dans le **[DataScience Hub](https://github.com/elm-as/DataScience)**, chacune avec son protocole anti-fuite, ses tests et son dashboard.</sub>
+
+---
+
+## Je sais aussi livrer
+
+Un modèle n'a de valeur que s'il tourne. Ces projets montrent que je peux aller jusqu'à la production.
+
+| Projet | Ce que c'est | Stack |
+|---|---|---|
+| **[OpenStats](https://github.com/elm-as/OpenStats)** | Logiciel d'analyse statistique et économétrique 100 % local, exécutable Windows | `Python` `DuckDB` `SciPy` |
+| **[Daloa Market](https://play.google.com/store/apps/details?id=com.daloamarket.app)** | Marketplace mobile en production sur Google Play, paiement sous séquestre | `TypeScript` `React` `PostgreSQL` |
+| **[LSFB Live](https://github.com/elm-as/lsfb-live)** | Langue des signes en temps réel, 81,1 % Top-1 sur des signeurs jamais vus | `PyTorch` `MediaPipe` |
+
+<sub>Aussi : [elmas.solutions](https://elmas.solutions), mon portfolio (React, Three.js).</sub>
+
+---
+
+## Outils
+
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/pipeline-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pipeline-light.svg" />
-  <img src="./assets/pipeline-dark.svg" alt="Data Science, risque bancaire, produits en production" width="100%" />
-</picture>
+<img src="https://skillicons.dev/icons?i=py,sklearn,pytorch,postgres,ts,react,docker,linux,git&perline=9" alt="Outils" />
+
+<sub>Python · pandas · statsmodels · scikit-learn · LightGBM · PyTorch · SciPy · DuckDB · SQL · TypeScript</sub>
 
 </div>
 
 ---
-
-## Projets phares
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### [DataScience Hub](https://github.com/elm-as/DataScience)
-**25 études reproductibles** sur données publiques réelles : risque bancaire, fraude, santé, supply chain. Chaque dépôt a son protocole anti-fuite, ses tests et son dashboard.
-
-`Python` `LightGBM` `PyTorch` `statsmodels`
-
-</td>
-<td width="50%" valign="top">
-
-### [Daloa Market](https://play.google.com/store/apps/details?id=com.daloamarket.app)
-Marketplace mobile **en production sur Google Play** : annonces, livraison au dernier kilomètre et paiement sous séquestre.
-
-`TypeScript` `React` `PostgreSQL RLS` `Express`
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### [OpenStats](https://github.com/elm-as/OpenStats)
-Logiciel d'analyse statistique et économétrique **100 % local**, livré en exécutable Windows. Aucune donnée ne quitte la machine.
-
-`Python` `DuckDB` `SciPy` `PyInstaller`
-
-</td>
-<td width="50%" valign="top">
-
-### [LSFB Live](https://github.com/elm-as/lsfb-live)
-Reconnaissance de la langue des signes en temps réel : **81,1 % Top-1 / 95,8 % Top-5** sur 40 signeurs jamais vus pendant l'entraînement.
-
-`PyTorch` `MediaPipe` `Python 3.12`
-
-</td>
-</tr>
-</table>
-
-<sub>Aussi : [Kova](https://github.com/elm-as/Kova), ATS et radar d'offres d'emploi · [elmas.solutions](https://elmas.solutions), mon portfolio (React, Three.js).</sub>
-
----
-
-## Data Science : sélection
-
-Les études les plus abouties du Hub. Chiffres mesurés hors-échantillon, sur une période postérieure à l'entraînement quand les données sont datées.
-
-| Domaine | Étude | Question | Résultat clé |
-|---|---|---|---|
-| Banque | **[BSSTE](https://github.com/elm-as/BSSTE)** | Repérer les banques américaines qui vont faire faillite (FDIC, 588 faillites) | Z-Score **0,86 ROC-AUC** hors-temps 2015-2024 · un choc de +300 pb ramène le Tier 1 de SVB à **-0,8 %** |
-| Banque | **[MRVAR](https://github.com/elm-as/MRVAR)** | Quel modèle de VaR / ES tient 18 ans de marché, crises comprises ? | Seule la HS pondérée (BRW) évite la zone rouge de Bâle, avec **-10 %** de capital |
-| Banque | **[CRDPD](https://github.com/elm-as/CRDPD)** | Combien coûte un score crédit explicable, et que change IFRS 9 ? (307k dossiers) | Scorecard **Gini 0,52** vs LightGBM 0,56 · provisions **+12,5 %** avec le staging |
-| Fraude | **[AMLGM](https://github.com/elm-as/AMLGM)** | Détecter des circuits de blanchiment dans 5 millions de virements | **-88 %** de fausses alertes à détection égale face aux règles à seuil |
-| Fraude | **[PCCF](https://github.com/elm-as/PCCF)** | Fraude carte bancaire, 1 million de transactions (Kaggle S6E11) | **0,95331 ROC-AUC** · rang **#26** (top 2 %) |
-| Crédit | **[CCARP](https://github.com/elm-as/CCARP)** | Accorder une carte de crédit en maximisant le profit (438k dossiers) | **0,9267 AUC** · seuil fixé sur le profit : **2,94 M€** |
-| Santé | **[HREOP](https://github.com/elm-as/HREOP)** | Prévoir les réadmissions à 30 jours (130 hôpitaux US) | **+4,42 M$** de pénalités évitées en ciblant le top 15 % |
-
-<sub>Les 18 autres études (dépôts, courbe des taux, LGD, distributeurs, énergie, climat...) sont dans le [Hub](https://github.com/elm-as/DataScience).</sub>
-
----
-
-## Stack
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=py,ts,rust,cpp,go,react,flutter,nodejs,postgres,supabase,pytorch,docker,linux,tailwind,vite,git&perline=8" alt="Tech Stack Icons" />
-
-</div>
-
----
-
-## Activité GitHub
 
 <p align="center">
   <a href="https://streak-stats.demolab.com/">
     <img
       src="https://streak-stats.demolab.com/?user=elm-as&theme=dark&background=0D1117&border=30363D&ring=38BDF8&fire=10B981&currStreakNum=F8FAFC&sideNums=F8FAFC&currStreakLabel=38BDF8&sideLabels=94A3B8&dates=64748B&mode=daily&locale=fr&card_width=495"
       alt="GitHub Streak"
-      width="49%"
+      width="60%"
     />
   </a>
-  <img
-    src="https://github-stats-extended.vercel.app/api/top-langs/?username=elm-as&layout=compact&card_width=420&theme=dark&hide_border=false&border_color=30363D&title_color=F8FAFC&text_color=C9D1D9&bg_color=0D1117&custom_title=Langages%20principaux"
-    alt="Langages principaux"
-    width="49%"
-  />
 </p>
 
 <div align="center">
@@ -154,7 +137,7 @@ Les études les plus abouties du Hub. Chiffres mesurés hors-échantillon, sur u
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
-  <img src="./assets/footer-dark.svg" alt="ElmasCore, From Data to Systems" width="100%" />
+  <img src="./assets/footer-dark.svg" alt="Elmas Tresor Oulobo" width="100%" />
 </picture>
 
 </div>

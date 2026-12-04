@@ -58,16 +58,16 @@
   <text x="72" y="58" fill="#525866" font-family="'IBM Plex Mono', 'JetBrains Mono', monospace" font-size="12" letter-spacing="1.6">ELMASCORE STUDIO  ·  ABIDJAN / DALOA  ·  OPEN TO REMOTE</text>
 
   <text x="54" y="124" fill="#0F1419" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="400" letter-spacing="-0.8">Elmas Tresor Oulobo</text>
-  <text x="56" y="160" fill="#0F5132" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="18" font-weight="600">From Data to Systems  ·  Data Science, risque bancaire et produits en production</text>
+  <text x="56" y="160" fill="#0F5132" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="18" font-weight="600">Data Scientist  ·  Risque de crédit, risque de marché et LCB-FT</text>
 
   <g font-family="'IBM Plex Mono', 'JetBrains Mono', monospace" font-size="11.5">
     <rect x="56" y="190" width="166" height="30" rx="6" fill="#FFFFFF" stroke="#0F1419" stroke-opacity="0.18"/>
-    <text x="139" y="209" text-anchor="middle" fill="#0F1419">25 SYSTÈMES DATA ML</text>
+    <text x="139" y="209" text-anchor="middle" fill="#0F1419">PD · LGD · IFRS 9</text>
 
     <rect x="234" y="190" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#0F5132" stroke-opacity="0.32"/>
-    <text x="322" y="209" text-anchor="middle" fill="#0F5132">BÂLE · IFRS 9 · LCB-FT</text>
+    <text x="322" y="209" text-anchor="middle" fill="#0F5132">VaR / ES · STRESS TEST</text>
 
     <rect x="422" y="190" width="214" height="30" rx="6" fill="#FFFFFF" stroke="#0F1419" stroke-opacity="0.18"/>
-    <text x="529" y="209" text-anchor="middle" fill="#0F1419">DALOA · OPENSTATS · LSFB</text>
+    <text x="529" y="209" text-anchor="middle" fill="#0F1419">25 ÉTUDES REPRODUCTIBLES</text>
   </g>
 </svg>
