@@ -49,7 +49,7 @@ Basé en Côte d'Ivoire (Abidjan / Daloa), ouvert au remote.
 </tr>
 </table>
 
-**Formation :** Licence Modélisation Statistique (UJLoG, Daloa) · Master Data Science & IA (Université Rennes 2)
+**Formation :** Licence Modélisation Statistique (UJLoG, Daloa) · Master Data Science & IA (UFHB & Université Rennes 2)
 
 ---
 
