@@ -79,6 +79,6 @@
     <text x="322" y="209" text-anchor="middle" fill="#E2E8F0">VaR / ES · STRESS TEST</text>
 
     <rect x="422" y="190" width="214" height="30" rx="6" fill="#162032" stroke="#94A3B8" stroke-opacity="0.28"/>
-    <text x="529" y="209" text-anchor="middle" fill="#E2E8F0">25 ÉTUDES REPRODUCTIBLES</text>
+    <text x="529" y="209" text-anchor="middle" fill="#E2E8F0">+30 ÉTUDES REPRODUCTIBLES</text>
   </g>
 </svg>
