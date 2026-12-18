@@ -1,73 +1,31 @@
-<svg width="1200" height="260" viewBox="0 0 1200 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elmas Tresor Oulobo - From Data to Systems">
-  <defs>
-    <linearGradient id="bgLight" x1="0" y1="0" x2="1200" y2="260" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F6F5F0"/>
-      <stop offset="60%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F1F0EA"/>
-    </linearGradient>
-    <linearGradient id="pulseLight1" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0F1419" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#0F5132" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#0F1419" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="pulseLight2" x1="1200" y1="0" x2="0" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0284C7" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#0F1419" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#0F5132" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="dotGridLight" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#0F1419" fill-opacity="0.09"/>
-    </pattern>
-    <style>
-      .flow-1 { stroke-dasharray: 160 1200; animation: dashMove 7s linear infinite; }
-      .flow-2 { stroke-dasharray: 130 1200; animation: dashMoveRev 9s linear infinite; }
-      .orbit-spin { transform-origin: 995px 130px; animation: slowSpin 26s linear infinite; }
-      .orbit-spin-rev { transform-origin: 995px 130px; animation: slowSpinRev 18s linear infinite; }
-      .dot-pulse { animation: pulseDot 2.4s ease-in-out infinite; }
-      @keyframes dashMove { from { stroke-dashoffset: 1360; } to { stroke-dashoffset: 0; } }
-      @keyframes dashMoveRev { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1330; } }
-      @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-      @keyframes slowSpinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-      @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    </style>
-  </defs>
+<svg width="1200" height="270" viewBox="0 0 1200 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elmas Tresor Oulobo, Data Scientist risque bancaire">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1200" y2="270" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FB"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#0F172A" stroke-opacity="0.05"/></pattern>
+<linearGradient id="area" x1="0" y1="70" x2="0" y2="220" gradientUnits="userSpaceOnUse"><stop stop-color="#0369A1" stop-opacity=".28"/><stop offset="1" stop-color="#0369A1" stop-opacity="0"/></linearGradient><clipPath id="tail"><rect x="1024.6" y="60" width="115.4" height="170"/></clipPath>
+<style>.draw{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 2.6s ease-out forwards}
+.var{animation:fade 1s 2.2s both} .blink{animation:blink 2.4s ease-in-out infinite}
+.tick{animation:fade .8s both}
+@keyframes draw{to{stroke-dashoffset:0}} @keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}</style>
+</defs>
+<rect width="1200" height="270" rx="14" fill="url(#bg)"/>
+<rect width="1200" height="270" rx="14" fill="url(#grid)"/>
+<rect x=".75" y=".75" width="1198.5" height="268.5" rx="13.25" stroke="#E2E8F0" stroke-width="1.5"/>
 
-  <rect width="1200" height="260" rx="14" fill="url(#bgLight)"/>
-  <rect width="1200" height="260" rx="14" fill="url(#dotGridLight)"/>
-  <rect x="0.75" y="0.75" width="1198.5" height="258.5" rx="13.25" stroke="#0F1419" stroke-opacity="0.14" stroke-width="1.5"/>
-
-  <path d="M 0 198 C 240 152, 460 232, 740 176 C 920 140, 1060 178, 1200 132" stroke="#0F1419" stroke-opacity="0.10" stroke-width="1.5" fill="none"/>
-  <path d="M 0 198 C 240 152, 460 232, 740 176 C 920 140, 1060 178, 1200 132" stroke="url(#pulseLight1)" stroke-width="2.2" fill="none" class="flow-1"/>
-  <path d="M 0 222 C 300 250, 560 178, 860 214 C 1010 232, 1110 202, 1200 184" stroke="#0F5132" stroke-opacity="0.12" stroke-width="1.2" fill="none"/>
-  <path d="M 0 222 C 300 250, 560 178, 860 214 C 1010 232, 1110 202, 1200 184" stroke="url(#pulseLight2)" stroke-width="1.8" fill="none" class="flow-2"/>
-
-  <g>
-    <g class="orbit-spin">
-      <ellipse cx="995" cy="130" rx="92" ry="42" stroke="#0F1419" stroke-opacity="0.28" stroke-width="1.2" transform="rotate(-24 995 130)"/>
-      <circle cx="1079" cy="92" r="3.5" fill="#0F1419"/>
-    </g>
-    <g class="orbit-spin-rev">
-      <ellipse cx="995" cy="130" rx="74" ry="74" stroke="#0F5132" stroke-opacity="0.30" stroke-width="1" stroke-dasharray="6 8"/>
-      <circle cx="995" cy="56" r="3.2" fill="#0F5132"/>
-    </g>
-    <circle cx="995" cy="130" r="34" fill="#0F1419"/>
-    <text x="995" y="138" text-anchor="middle" fill="#F6F5F0" font-family="'IBM Plex Mono', 'JetBrains Mono', monospace" font-size="22" font-weight="600" letter-spacing="1">EC</text>
-  </g>
-
-  <circle cx="58" cy="54" r="4.5" fill="#0F5132" class="dot-pulse"/>
-  <text x="72" y="58" fill="#525866" font-family="'IBM Plex Mono', 'JetBrains Mono', monospace" font-size="12" letter-spacing="1.6">ELMASCORE STUDIO  ·  ABIDJAN / DALOA  ·  OPEN TO REMOTE</text>
-
-  <text x="54" y="124" fill="#0F1419" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="400" letter-spacing="-0.8">Elmas Tresor Oulobo</text>
-  <text x="56" y="160" fill="#0F5132" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="18" font-weight="600">Data Scientist  ·  Risque de crédit, risque de marché et LCB-FT</text>
-
-  <g font-family="'IBM Plex Mono', 'JetBrains Mono', monospace" font-size="11.5">
-    <rect x="56" y="190" width="166" height="30" rx="6" fill="#FFFFFF" stroke="#0F1419" stroke-opacity="0.18"/>
-    <text x="139" y="209" text-anchor="middle" fill="#0F1419">PD · LGD · IFRS 9</text>
-
-    <rect x="234" y="190" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#0F5132" stroke-opacity="0.32"/>
-    <text x="322" y="209" text-anchor="middle" fill="#0F5132">VaR / ES · STRESS TEST</text>
-
-    <rect x="422" y="190" width="214" height="30" rx="6" fill="#FFFFFF" stroke="#0F1419" stroke-opacity="0.18"/>
-    <text x="529" y="209" text-anchor="middle" fill="#0F1419">63 ÉTUDES REPRODUCTIBLES</text>
-  </g>
+<circle cx="62" cy="52" r="4.5" fill="#047857" class="blink"/>
+<text x="76" y="56.5" fill="#475569" font-family="'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="2">ELMASCORE · ABIDJAN, CÔTE D'IVOIRE · OUVERT AU REMOTE</text>
+<text x="54" y="122" fill="#0B1220" font-family="Georgia, 'Times New Roman', serif" font-size="54" letter-spacing="-1">Elmas Tresor Oulobo</text>
+<text x="56" y="160" fill="#475569" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19">Data Scientist <tspan fill="#0369A1" font-weight="600">risque bancaire</tspan>, des modèles qu'un validateur peut signer.</text>
+<rect x="56" y="196" width="195" height="30" rx="15" fill="#F1F5F9" stroke="#0369A1" stroke-opacity=".55"/><circle cx="71" cy="211" r="3.5" fill="#0369A1"/><text x="82" y="215.5" fill="#0B1220" font-family="'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="11.5" letter-spacing=".6">PD · LGD · ECL IFRS 9</text><rect x="261.4" y="196" width="218" height="30" rx="15" fill="#F1F5F9" stroke="#047857" stroke-opacity=".55"/><circle cx="276.4" cy="211" r="3.5" fill="#047857"/><text x="287.4" y="215.5" fill="#0B1220" font-family="'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="11.5" letter-spacing=".6">VaR / ES · BÂLE · STRESS</text><rect x="489.0" y="196" width="151" height="30" rx="15" fill="#F1F5F9" stroke="#B45309" stroke-opacity=".55"/><circle cx="504.0" cy="211" r="3.5" fill="#B45309"/><text x="515.0" y="215.5" fill="#0B1220" font-family="'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="11.5" letter-spacing=".6">LCB-FT · FRAUDE</text>
+<g>
+<line x1="760" y1="220" x2="1140" y2="220" stroke="#94A3B8" stroke-opacity=".6"/>
+<path d="M761.5,220.0 L763.4,220.0 L765.3,219.8 L767.2,219.0 L769.1,216.7 L771.0,212.5 L772.9,206.2 L774.8,197.8 L776.7,187.8 L778.6,176.6 L780.4,164.7 L782.3,152.6 L784.2,140.7 L786.1,129.4 L788.0,118.8 L789.9,109.2 L791.8,100.6 L793.7,93.2 L795.6,86.9 L797.5,81.6 L799.4,77.5 L801.3,74.3 L803.2,72.0 L805.0,70.6 L806.9,70.0 L808.8,70.1 L810.7,70.7 L812.6,71.9 L814.5,73.6 L816.4,75.7 L818.3,78.1 L820.2,80.8 L822.1,83.7 L824.0,86.8 L825.9,90.1 L827.8,93.5 L829.6,97.0 L831.5,100.5 L833.4,104.1 L835.3,107.6 L837.2,111.2 L839.1,114.8 L841.0,118.3 L842.9,121.7 L844.8,125.2 L846.7,128.5 L848.6,131.8 L850.5,135.0 L852.4,138.1 L854.2,141.1 L856.1,144.1 L858.0,146.9 L859.9,149.7 L861.8,152.4 L863.7,155.0 L865.6,157.5 L867.5,160.0 L869.4,162.3 L871.3,164.6 L873.2,166.7 L875.1,168.8 L877.0,170.8 L878.8,172.8 L880.7,174.7 L882.6,176.5 L884.5,178.2 L886.4,179.8 L888.3,181.4 L890.2,183.0 L892.1,184.4 L894.0,185.9 L895.9,187.2 L897.8,188.5 L899.7,189.8 L901.6,191.0 L903.5,192.1 L905.3,193.2 L907.2,194.3 L909.1,195.3 L911.0,196.2 L912.9,197.2 L914.8,198.1 L916.7,198.9 L918.6,199.8 L920.5,200.5 L922.4,201.3 L924.3,202.0 L926.2,202.7 L928.1,203.4 L929.9,204.0 L931.8,204.6 L933.7,205.2 L935.6,205.8 L937.5,206.3 L939.4,206.9 L941.3,207.4 L943.2,207.8 L945.1,208.3 L947.0,208.7 L948.9,209.2 L950.8,209.6 L952.7,210.0 L954.5,210.3 L956.4,210.7 L958.3,211.0 L960.2,211.4 L962.1,211.7 L964.0,212.0 L965.9,212.3 L967.8,212.6 L969.7,212.8 L971.6,213.1 L973.5,213.4 L975.4,213.6 L977.3,213.8 L979.1,214.0 L981.0,214.3 L982.9,214.5 L984.8,214.7 L986.7,214.9 L988.6,215.0 L990.5,215.2 L992.4,215.4 L994.3,215.5 L996.2,215.7 L998.1,215.8 L1000.0,216.0 L1001.9,216.1 L1003.7,216.3 L1005.6,216.4 L1007.5,216.5 L1009.4,216.6 L1011.3,216.8 L1013.2,216.9 L1015.1,217.0 L1017.0,217.1 L1018.9,217.2 L1020.8,217.3 L1022.7,217.4 L1024.6,217.4 L1026.5,217.5 L1028.3,217.6 L1030.2,217.7 L1032.1,217.8 L1034.0,217.8 L1035.9,217.9 L1037.8,218.0 L1039.7,218.0 L1041.6,218.1 L1043.5,218.2 L1045.4,218.2 L1047.3,218.3 L1049.2,218.3 L1051.1,218.4 L1052.9,218.5 L1054.8,218.5 L1056.7,218.5 L1058.6,218.6 L1060.5,218.6 L1062.4,218.7 L1064.3,218.7 L1066.2,218.8 L1068.1,218.8 L1070.0,218.8 L1071.9,218.9 L1073.8,218.9 L1075.7,218.9 L1077.6,219.0 L1079.4,219.0 L1081.3,219.0 L1083.2,219.1 L1085.1,219.1 L1087.0,219.1 L1088.9,219.2 L1090.8,219.2 L1092.7,219.2 L1094.6,219.2 L1096.5,219.2 L1098.4,219.3 L1100.3,219.3 L1102.2,219.3 L1104.0,219.3 L1105.9,219.4 L1107.8,219.4 L1109.7,219.4 L1111.6,219.4 L1113.5,219.4 L1115.4,219.4 L1117.3,219.5 L1119.2,219.5 L1121.1,219.5 L1123.0,219.5 L1124.9,219.5 L1126.8,219.5 L1128.6,219.5 L1130.5,219.6 L1132.4,219.6 L1134.3,219.6 L1136.2,219.6 L1138.1,219.6 L1140.0,219.6 L1140,220 L760,220 Z" fill="url(#area)" class="var"/>
+<path d="M761.5,220.0 L763.4,220.0 L765.3,219.8 L767.2,219.0 L769.1,216.7 L771.0,212.5 L772.9,206.2 L774.8,197.8 L776.7,187.8 L778.6,176.6 L780.4,164.7 L782.3,152.6 L784.2,140.7 L786.1,129.4 L788.0,118.8 L789.9,109.2 L791.8,100.6 L793.7,93.2 L795.6,86.9 L797.5,81.6 L799.4,77.5 L801.3,74.3 L803.2,72.0 L805.0,70.6 L806.9,70.0 L808.8,70.1 L810.7,70.7 L812.6,71.9 L814.5,73.6 L816.4,75.7 L818.3,78.1 L820.2,80.8 L822.1,83.7 L824.0,86.8 L825.9,90.1 L827.8,93.5 L829.6,97.0 L831.5,100.5 L833.4,104.1 L835.3,107.6 L837.2,111.2 L839.1,114.8 L841.0,118.3 L842.9,121.7 L844.8,125.2 L846.7,128.5 L848.6,131.8 L850.5,135.0 L852.4,138.1 L854.2,141.1 L856.1,144.1 L858.0,146.9 L859.9,149.7 L861.8,152.4 L863.7,155.0 L865.6,157.5 L867.5,160.0 L869.4,162.3 L871.3,164.6 L873.2,166.7 L875.1,168.8 L877.0,170.8 L878.8,172.8 L880.7,174.7 L882.6,176.5 L884.5,178.2 L886.4,179.8 L888.3,181.4 L890.2,183.0 L892.1,184.4 L894.0,185.9 L895.9,187.2 L897.8,188.5 L899.7,189.8 L901.6,191.0 L903.5,192.1 L905.3,193.2 L907.2,194.3 L909.1,195.3 L911.0,196.2 L912.9,197.2 L914.8,198.1 L916.7,198.9 L918.6,199.8 L920.5,200.5 L922.4,201.3 L924.3,202.0 L926.2,202.7 L928.1,203.4 L929.9,204.0 L931.8,204.6 L933.7,205.2 L935.6,205.8 L937.5,206.3 L939.4,206.9 L941.3,207.4 L943.2,207.8 L945.1,208.3 L947.0,208.7 L948.9,209.2 L950.8,209.6 L952.7,210.0 L954.5,210.3 L956.4,210.7 L958.3,211.0 L960.2,211.4 L962.1,211.7 L964.0,212.0 L965.9,212.3 L967.8,212.6 L969.7,212.8 L971.6,213.1 L973.5,213.4 L975.4,213.6 L977.3,213.8 L979.1,214.0 L981.0,214.3 L982.9,214.5 L984.8,214.7 L986.7,214.9 L988.6,215.0 L990.5,215.2 L992.4,215.4 L994.3,215.5 L996.2,215.7 L998.1,215.8 L1000.0,216.0 L1001.9,216.1 L1003.7,216.3 L1005.6,216.4 L1007.5,216.5 L1009.4,216.6 L1011.3,216.8 L1013.2,216.9 L1015.1,217.0 L1017.0,217.1 L1018.9,217.2 L1020.8,217.3 L1022.7,217.4 L1024.6,217.4 L1026.5,217.5 L1028.3,217.6 L1030.2,217.7 L1032.1,217.8 L1034.0,217.8 L1035.9,217.9 L1037.8,218.0 L1039.7,218.0 L1041.6,218.1 L1043.5,218.2 L1045.4,218.2 L1047.3,218.3 L1049.2,218.3 L1051.1,218.4 L1052.9,218.5 L1054.8,218.5 L1056.7,218.5 L1058.6,218.6 L1060.5,218.6 L1062.4,218.7 L1064.3,218.7 L1066.2,218.8 L1068.1,218.8 L1070.0,218.8 L1071.9,218.9 L1073.8,218.9 L1075.7,218.9 L1077.6,219.0 L1079.4,219.0 L1081.3,219.0 L1083.2,219.1 L1085.1,219.1 L1087.0,219.1 L1088.9,219.2 L1090.8,219.2 L1092.7,219.2 L1094.6,219.2 L1096.5,219.2 L1098.4,219.3 L1100.3,219.3 L1102.2,219.3 L1104.0,219.3 L1105.9,219.4 L1107.8,219.4 L1109.7,219.4 L1111.6,219.4 L1113.5,219.4 L1115.4,219.4 L1117.3,219.5 L1119.2,219.5 L1121.1,219.5 L1123.0,219.5 L1124.9,219.5 L1126.8,219.5 L1128.6,219.5 L1130.5,219.6 L1132.4,219.6 L1134.3,219.6 L1136.2,219.6 L1138.1,219.6 L1140.0,219.6 L1140,220 L760,220 Z" fill="#BE123C" fill-opacity=".35" clip-path="url(#tail)" class="var"/>
+<path d="M761.5,220.0 L763.4,220.0 L765.3,219.8 L767.2,219.0 L769.1,216.7 L771.0,212.5 L772.9,206.2 L774.8,197.8 L776.7,187.8 L778.6,176.6 L780.4,164.7 L782.3,152.6 L784.2,140.7 L786.1,129.4 L788.0,118.8 L789.9,109.2 L791.8,100.6 L793.7,93.2 L795.6,86.9 L797.5,81.6 L799.4,77.5 L801.3,74.3 L803.2,72.0 L805.0,70.6 L806.9,70.0 L808.8,70.1 L810.7,70.7 L812.6,71.9 L814.5,73.6 L816.4,75.7 L818.3,78.1 L820.2,80.8 L822.1,83.7 L824.0,86.8 L825.9,90.1 L827.8,93.5 L829.6,97.0 L831.5,100.5 L833.4,104.1 L835.3,107.6 L837.2,111.2 L839.1,114.8 L841.0,118.3 L842.9,121.7 L844.8,125.2 L846.7,128.5 L848.6,131.8 L850.5,135.0 L852.4,138.1 L854.2,141.1 L856.1,144.1 L858.0,146.9 L859.9,149.7 L861.8,152.4 L863.7,155.0 L865.6,157.5 L867.5,160.0 L869.4,162.3 L871.3,164.6 L873.2,166.7 L875.1,168.8 L877.0,170.8 L878.8,172.8 L880.7,174.7 L882.6,176.5 L884.5,178.2 L886.4,179.8 L888.3,181.4 L890.2,183.0 L892.1,184.4 L894.0,185.9 L895.9,187.2 L897.8,188.5 L899.7,189.8 L901.6,191.0 L903.5,192.1 L905.3,193.2 L907.2,194.3 L909.1,195.3 L911.0,196.2 L912.9,197.2 L914.8,198.1 L916.7,198.9 L918.6,199.8 L920.5,200.5 L922.4,201.3 L924.3,202.0 L926.2,202.7 L928.1,203.4 L929.9,204.0 L931.8,204.6 L933.7,205.2 L935.6,205.8 L937.5,206.3 L939.4,206.9 L941.3,207.4 L943.2,207.8 L945.1,208.3 L947.0,208.7 L948.9,209.2 L950.8,209.6 L952.7,210.0 L954.5,210.3 L956.4,210.7 L958.3,211.0 L960.2,211.4 L962.1,211.7 L964.0,212.0 L965.9,212.3 L967.8,212.6 L969.7,212.8 L971.6,213.1 L973.5,213.4 L975.4,213.6 L977.3,213.8 L979.1,214.0 L981.0,214.3 L982.9,214.5 L984.8,214.7 L986.7,214.9 L988.6,215.0 L990.5,215.2 L992.4,215.4 L994.3,215.5 L996.2,215.7 L998.1,215.8 L1000.0,216.0 L1001.9,216.1 L1003.7,216.3 L1005.6,216.4 L1007.5,216.5 L1009.4,216.6 L1011.3,216.8 L1013.2,216.9 L1015.1,217.0 L1017.0,217.1 L1018.9,217.2 L1020.8,217.3 L1022.7,217.4 L1024.6,217.4 L1026.5,217.5 L1028.3,217.6 L1030.2,217.7 L1032.1,217.8 L1034.0,217.8 L1035.9,217.9 L1037.8,218.0 L1039.7,218.0 L1041.6,218.1 L1043.5,218.2 L1045.4,218.2 L1047.3,218.3 L1049.2,218.3 L1051.1,218.4 L1052.9,218.5 L1054.8,218.5 L1056.7,218.5 L1058.6,218.6 L1060.5,218.6 L1062.4,218.7 L1064.3,218.7 L1066.2,218.8 L1068.1,218.8 L1070.0,218.8 L1071.9,218.9 L1073.8,218.9 L1075.7,218.9 L1077.6,219.0 L1079.4,219.0 L1081.3,219.0 L1083.2,219.1 L1085.1,219.1 L1087.0,219.1 L1088.9,219.2 L1090.8,219.2 L1092.7,219.2 L1094.6,219.2 L1096.5,219.2 L1098.4,219.3 L1100.3,219.3 L1102.2,219.3 L1104.0,219.3 L1105.9,219.4 L1107.8,219.4 L1109.7,219.4 L1111.6,219.4 L1113.5,219.4 L1115.4,219.4 L1117.3,219.5 L1119.2,219.5 L1121.1,219.5 L1123.0,219.5 L1124.9,219.5 L1126.8,219.5 L1128.6,219.5 L1130.5,219.6 L1132.4,219.6 L1134.3,219.6 L1136.2,219.6 L1138.1,219.6 L1140.0,219.6" stroke="#0369A1" stroke-width="2.2" class="draw"/>
+<g class="var"><line x1="1024.6" y1="78" x2="1024.6" y2="220" stroke="#BE123C" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="1032.6" y="92" fill="#BE123C" font-family="'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">VaR 99 %</text>
+<text x="1032.6" y="108" fill="#475569" font-family="'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="10.5">backtest Kupiec ✓</text></g>
+<text x="760" y="240" fill="#94A3B8" font-family="'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="10.5" letter-spacing="1">DISTRIBUTION DES PERTES · HORS-ÉCHANTILLON</text>
+</g>
 </svg>
