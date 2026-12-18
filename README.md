@@ -9,8 +9,8 @@
 <p>
   <a href="https://elmas.solutions"><img src="https://img.shields.io/badge/Portfolio-elmas.solutions-0B1220?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio" /></a>
   <a href="https://www.linkedin.com/in/elmas-dev"><img src="https://img.shields.io/badge/LinkedIn-elmas--dev-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:elmastresoroulobo@gmail.com"><img src="https://img.shields.io/badge/Email-me_contacter-047857?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
-  <a href="https://github.com/elm-as/DataScience"><img src="https://img.shields.io/badge/Hub-63_%C3%A9tudes-38BDF8?style=flat-square&logo=github&logoColor=white" alt="DataScience Hub" /></a>
+  <a href="mailto:elmastresoroulobo@gmail.com"><img src="https://img.shields.io/badge/Email-me_contacter-1C1B19?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://github.com/elm-as/DataScience"><img src="https://img.shields.io/badge/Hub-63_%C3%A9tudes-B4441F?style=flat-square&logo=github&logoColor=white" alt="DataScience Hub" /></a>
 </p>
 
 </div>
@@ -49,11 +49,10 @@ Je construis des modèles de **risque de crédit, de risque de marché et de lut
 
 ## Comment je travaille
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/method-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/method-light.svg" />
-  <img src="./assets/method-dark.svg" alt="Méthode : auditer, valider hors-temps, challenger, écrire les limites" width="100%" />
-</picture>
+1. **Auditer les données** avant tout modèle : doublons, codes manquants, colonnes qui trahissent la cible.
+2. **Valider comme en production** : hors-temps, par client, par groupe. Le test doit ressembler à l'usage.
+3. **Opposer un modèle lisible au modèle performant** et chiffrer l'écart, pour que le choix se discute.
+4. **Écrire les limites** : ce que le modèle ne sait pas faire est dans le README, pas caché.
 
 Chaque étude vient avec son protocole anti-fuite, ses tests `pytest`, un notebook exécuté et une commande unique pour tout relancer sur données publiques.
 
@@ -92,13 +91,3 @@ Chaque étude vient avec son protocole anti-fuite, ses tests `pytest`, un notebo
 
 **Outils :** Python · pandas · statsmodels · scikit-learn · LightGBM · PyTorch · SciPy · DuckDB · dbt · SQL · TypeScript  
 **Formation :** Licence Modélisation Statistique (UJLoG, Daloa) · Master Data Science & IA (UFHB & Université Rennes 2)
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
-  <img src="./assets/footer-dark.svg" alt="From Data to Systems" width="100%" />
-</picture>
-
-</div>
