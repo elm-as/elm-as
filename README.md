@@ -87,7 +87,7 @@ Chaque étude vient avec son protocole anti-fuite, ses tests `pytest`, un notebo
 |---|---|---|
 | **[OpenStats](https://github.com/elm-as/OpenStats)** | Logiciel d'analyse statistique et économétrique 100 % local, exécutable Windows | `Python` `DuckDB` `SciPy` |
 | **[Daloa Market](https://play.google.com/store/apps/details?id=com.daloamarket.app)** | Marketplace mobile sur Google Play, paiement sous séquestre | `TypeScript` `React` `PostgreSQL` |
-| **[LSFB Live](https://github.com/elm-as/lsfb-live)** | Langue des signes en temps réel, 81,1 % Top-1 sur des signeurs jamais vus | `PyTorch` `MediaPipe` |
+| **[LSFB Live](https://github.com/elm-as/lsfb-live)** | Langue des signes en temps réel, sur des signeurs jamais vus : 81 % sur 30 signes, 52 % sur 250, confiance calibrée | `PyTorch` `MediaPipe` |
 
 **Outils :** Python · pandas · statsmodels · scikit-learn · LightGBM · PyTorch · SciPy · DuckDB · dbt · SQL · TypeScript  
 **Formation :** Licence Modélisation Statistique (UJLoG, Daloa) · Master Data Science & IA (UFHB & Université Rennes 2)
