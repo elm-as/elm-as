@@ -11,7 +11,7 @@
 
   <rect x="28" y="24" width="336" height="108" rx="8" fill="#FFFFFF" stroke="#0F1419" stroke-opacity="0.16"/>
   <text x="48" y="50" fill="#0F5132" font-family="'IBM Plex Mono', monospace" font-size="11" letter-spacing="1.4">01 · DATA SCIENCE &amp; ML</text>
-  <text x="48" y="78" fill="#0F1419" font-family="Georgia, serif" font-size="22">25 Études Reproductibles</text>
+  <text x="48" y="78" fill="#0F1419" font-family="Georgia, serif" font-size="22">63 Études Reproductibles</text>
   <text x="48" y="102" fill="#525866" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12.5">Validation hors-temps · Calibration · SHAP</text>
   <text x="48" y="120" fill="#7B8190" font-family="'IBM Plex Mono', monospace" font-size="10.5">LightGBM · PyTorch · statsmodels · SciPy</text>
 

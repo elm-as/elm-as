@@ -91,8 +91,10 @@ Supervision macro-prudentielle sur les **Call Reports FDIC** et **588 faillites 
 | Crédit | **[CCARP](https://github.com/elm-as/CCARP)** · octroi de carte de crédit, 438k dossiers | **0,9267 AUC** · seuil fixé sur le profit : **2,94 M€** |
 | Fraude | **[PCCF](https://github.com/elm-as/PCCF)** · fraude carte, 1 M de transactions | **0,95331 ROC-AUC** · rang **#26** (top 2 %) Kaggle |
 | Santé | **[HREOP](https://github.com/elm-as/HREOP)** · réadmissions à 30 jours, 130 hôpitaux | **+4,42 M$** de pénalités évitées en ciblant le top 15 % |
+| Data Engineering | **[USGEQ](https://github.com/elm-as/USGEQ)** · ETL du catalogue mondial des séismes (DuckDB + dbt), 155 899 événements | Limite d'API contournée par fenêtres mensuelles · **3 716** non-séismes écartés |
+| Validation | **[HARSM](https://github.com/elm-as/HARSM)** · reconnaissance d'activité, 30 personnes | **99,2 % → 95,4 %** : le score honnête est celui sur des personnes inédites |
 
-<sub>Les 25 études (dépôts, courbe des taux, distributeurs, énergie, climat...) sont réunies dans le **[DataScience Hub](https://github.com/elm-as/DataScience)**, chacune avec son protocole anti-fuite, ses tests et son dashboard.</sub>
+<sub>Les 63 études sont réunies dans le **[DataScience Hub](https://github.com/elm-as/DataScience)**, rangées en neuf domaines (banque, marchés, assurance, santé, industrie, environnement, client, data engineering, data science sur entrepôts), chacune avec son protocole anti-fuite, ses tests et son notebook.</sub>
 
 ---
 
