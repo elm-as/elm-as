@@ -10,7 +10,7 @@
   <a href="https://elmas.solutions"><img src="https://img.shields.io/badge/Portfolio-elmas.solutions-0B1220?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio" /></a>
   <a href="https://www.linkedin.com/in/elmas-dev"><img src="https://img.shields.io/badge/LinkedIn-elmas--dev-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="mailto:elmastresoroulobo@gmail.com"><img src="https://img.shields.io/badge/Email-me_contacter-1C1B19?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
-  <a href="https://github.com/elm-as/DataScience"><img src="https://img.shields.io/badge/Hub-63_%C3%A9tudes-B4441F?style=flat-square&logo=github&logoColor=white" alt="DataScience Hub" /></a>
+  <a href="https://github.com/elm-as/DataScience"><img src="https://img.shields.io/badge/Hub-68_%C3%A9tudes-B4441F?style=flat-square&logo=github&logoColor=white" alt="DataScience Hub" /></a>
 </p>
 
 </div>
@@ -62,7 +62,7 @@ Chaque étude vient avec son protocole anti-fuite, ses tests `pytest`, un notebo
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hub-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/hub-light.svg" />
-  <img src="./assets/hub-dark.svg" alt="DataScience Hub : 63 systèmes en 9 domaines" width="100%" />
+  <img src="./assets/hub-dark.svg" alt="DataScience Hub : 68 systèmes en 9 domaines" width="100%" />
 </picture>
 </a>
 

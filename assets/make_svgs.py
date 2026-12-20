@@ -70,7 +70,7 @@ def hero(t: dict) -> str:
     b += text(46, 134, "Elmas Tresor Oulobo", t, 56, "ink", SERIF, 400, "start", 'letter-spacing="-1"')
     b += text(48, 176, "Des modèles de risque de crédit, de marché et de", t, 19, "sub", SERIF)
     b += text(48, 202, "conformité qu'une équipe de validation peut signer.", t, 19, "sub", SERIF)
-    figs = [("307 511", "dossiers de crédit modélisés"), ("4 683", "jours de VaR hors-échantillon"), ("63", "études publiées")]
+    figs = [("307 511", "dossiers de crédit modélisés"), ("4 683", "jours de VaR hors-échantillon"), ("68", "études publiées")]
     for i, (n, cap) in enumerate(figs):
         x = 48 + i * 190
         b += f'<line x1="{x}" y1="236" x2="{x + 170}" y2="236" stroke="{t["rule"]}"/>'
@@ -109,15 +109,15 @@ def card(t: dict, key: str) -> str:
     return svg(428, 312, t, f'<g transform="translate(24 22)">{b}</g>', f"{code}, {title}")
 
 
-DOMAINS = [("Banque, crédit et conformité", 12), ("Marchés, ALM et macro", 10), ("Industrie, énergie et matériaux", 9),
-           ("Client, commerce et société", 9), ("Santé et capteurs", 6), ("BI et data engineering", 6),
-           ("Environnement et mobilité", 5), ("Assurance et actuariat", 3), ("Data science sur entrepôts", 3)]
+DOMAINS = [("Banque, crédit et conformité", 12), ("Marchés, ALM et macro", 10), ("Industrie, énergie et matériaux", 10),
+           ("Client, commerce et société", 10), ("Santé et capteurs", 7), ("BI et data engineering", 7),
+           ("Environnement et mobilité", 5), ("Assurance et actuariat", 4), ("Data science sur entrepôts", 3)]
 
 
 def hub(t: dict) -> str:
     b = f'<line x1="48" y1="2" x2="1152" y2="2" stroke="{t["ink"]}" stroke-width="2"/>'
     b += label(48, 30, "DataScience Hub", t, "accent")
-    b += text(48, 66, "63 études, un dépôt chacune, tests et notebook compris", t, 24, "ink", SERIF)
+    b += text(48, 66, "68 études, un dépôt chacune, tests et notebook compris", t, 24, "ink", SERIF)
     x_bar, unit = 330, 52
     for i, (name, n) in enumerate(DOMAINS):
         y = 106 + i * 26
@@ -126,7 +126,7 @@ def hub(t: dict) -> str:
         b += f'<rect x="{x_bar}" y="{y - 8}" width="{n * unit}" height="14" fill="{t["accent"] if bank else t["soft"]}"/>'
         b += text(x_bar + n * unit + 10, y + 4, str(n), t, 13, "ink", SANS, 600)
     b += text(48, 352, "En couleur : les domaines bancaires. Chaque étude a son protocole anti-fuite et se relance en une commande.", t, 11.5, "faint")
-    return svg(1200, 370, t, b, "DataScience Hub : 63 études réparties en 9 domaines")
+    return svg(1200, 370, t, b, "DataScience Hub : 68 études réparties en 9 domaines")
 
 
 for name, t in THEMES.items():
