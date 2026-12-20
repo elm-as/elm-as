@@ -66,6 +66,14 @@ Chaque étude vient avec son protocole anti-fuite, ses tests `pytest`, un notebo
 </picture>
 </a>
 
+<a href="https://github.com/elm-as/DataScience#catalogue-par-domaine">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/latest-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/latest-light.svg" />
+  <img src="./assets/latest-dark.svg" alt="Cinq dernières études : OBSYN, CRVAN, HHPWR, NWSPP, EUSTX" width="100%" />
+</picture>
+</a>
+
 <details>
 <summary><b>Une sélection hors banque</b></summary>
 <br>
@@ -78,6 +86,8 @@ Chaque étude vient avec son protocole anti-fuite, ses tests `pytest`, un notebo
 | Santé | **[HREOP](https://github.com/elm-as/HREOP)** · réadmissions, 130 hôpitaux | **+4,42 M$** de pénalités évitées sur le top 15 % |
 | Validation | **[HARSM](https://github.com/elm-as/HARSM)** · activité, 30 personnes | **99,2 % → 95,4 %** dès qu'on teste sur des personnes inédites |
 | Data Eng. | **[USGEQ](https://github.com/elm-as/USGEQ)** · séismes 2024, DuckDB + dbt | 155 899 événements · **3 716** non-séismes écartés |
+| Assurance | **[CRVAN](https://github.com/elm-as/CRVAN)** · ciblage caravane, CoIL 2000 | **119** assurés sur 800, au niveau du gagnant (121), intervalles bootstrap |
+| Stat. publique | **[EUSTX](https://github.com/elm-as/EUSTX)** · chômage Eurostat, DuckDB + dbt | UE27 reconstruite à **0,028 pt** près depuis les 27 pays |
 
 </details>
 

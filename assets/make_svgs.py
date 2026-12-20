@@ -129,8 +129,46 @@ def hub(t: dict) -> str:
     return svg(1200, 370, t, b, "DataScience Hub : 68 études réparties en 9 domaines")
 
 
+LATEST = [
+    ("Santé", "OBSYN", "Obésité, 76 % de lignes inventées", ("toutes lignes", 85.3, "85,3 %"), ("lignes réelles", 52.4, "52,4 %"),
+     "Le score publié note surtout", "des lignes générées par SMOTE."),
+    ("Assurance", "CRVAN", "Concours CoIL 2000, rejoué", ("gagnant 2000", 121, "121"), ("LightGBM", 119, "119"),
+     "Assurés trouvés sur 800 envois :", "l'écart reste dans le bruit."),
+    ("Énergie", "HHPWR", "Prévision horaire d'un foyer", ("semaine passée", 0.577, "0,577"), ("LightGBM", 0.417, "0,417"),
+     "Erreur en kWh par heure,", "−28 % à minuit pour J+1."),
+    ("Médias", "NWSPP", "Popularité de 39 644 articles", ("aléatoire", 0.738, "0,738"), ("futur", 0.738, "0,738"),
+     "AUC identique dans le temps, mais", "l'étiquette dépend de l'âge."),
+    ("Data Eng.", "EUSTX", "Chômage Eurostat, DuckDB + dbt", ("publié", 6.2, "6,2 %"), ("reconstruit", 6.25, "6,25 %"),
+     "UE27 refaite depuis les 27 pays :", "0,028 pt d'écart moyen."),
+]
+
+
+def latest(t: dict) -> str:
+    b = f'<line x1="48" y1="2" x2="1152" y2="2" stroke="{t["ink"]}" stroke-width="2"/>'
+    b += label(48, 30, "Dernières études · décembre 2026", t, "accent")
+    b += label(1152, 30, "en couleur : le résultat de l'étude", t, "faint", "end")
+    col = 1104 / 5
+    for i, (dom, code, title, before, after, cap1, cap2) in enumerate(LATEST):
+        x = 48 + i * col
+        if i:
+            b += f'<line x1="{x - 14}" y1="52" x2="{x - 14}" y2="262" stroke="{t["rule"]}"/>'
+        b += label(x, 62, dom, t, "faint")
+        b += text(x, 94, code, t, 26, "ink", SERIF)
+        b += text(x, 116, title, t, 11.5, "sub")
+        top = max(before[1], after[1])
+        for j, (name, v, shown) in enumerate((before, after)):
+            y = 144 + j * 34
+            w = (col - 40) * v / top
+            b += text(x, y, name, t, 10.5, "faint")
+            b += f'<rect x="{x}" y="{y + 6}" width="{w:.1f}" height="9" fill="{t["accent"] if j else t["soft"]}"/>'
+            b += text(x + col - 30, y, shown, t, 12, "ink" if j else "sub", SANS, 600 if j else 400, "end")
+        b += text(x, 238, cap1, t, 11, "sub")
+        b += text(x, 254, cap2, t, 11, "sub")
+    return svg(1200, 280, t, b, "Cinq dernières études du DataScience Hub")
+
+
 for name, t in THEMES.items():
-    files = {f"hero-{name}.svg": hero(t), f"hub-{name}.svg": hub(t), **{f"card-{k}-{name}.svg": card(t, k) for k in CARDS}}
+    files = {f"hero-{name}.svg": hero(t), f"hub-{name}.svg": hub(t), f"latest-{name}.svg": latest(t), **{f"card-{k}-{name}.svg": card(t, k) for k in CARDS}}
     for fname, content in files.items():
         (OUT / fname).write_text(content, encoding="utf-8")
 print("ok")
