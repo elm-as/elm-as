@@ -1,6 +1,7 @@
 """Profile visuals in an editorial, report-like style: python make_svgs.py <assets_dir>.
 
-One accent colour, hairline rules, serif headings, no gradients, no glow, no animation.
+One accent colour, hairline rules, serif headings. Motion is CSS only, plays once on load
+(plus a slow pulse on the VaR breaches) and is switched off under prefers-reduced-motion.
 """
 import random
 import sys
@@ -20,9 +21,33 @@ def esc(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+CSS = """
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ticker{from{transform:translateY(46px)}to{transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{0%{opacity:0;transform:scale(0)}60%{opacity:1;transform:scale(1.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,70%{opacity:0;transform:scale(1)}80%{opacity:.6}100%{opacity:0;transform:scale(3.2)}}
+.up{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.tk{animation:ticker 1s cubic-bezier(.2,.8,.2,1) both}
+.gx{transform-box:fill-box;transform-origin:left center;animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both}
+.gu,.gd{transform-box:fill-box;animation:rise .35s ease-out both}
+.gu{transform-origin:center bottom}.gd{transform-origin:center top}
+.dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s cubic-bezier(.4,0,.2,1) both}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .5s ease-out both}
+.pl{transform-box:fill-box;transform-origin:center;opacity:0;animation:pulse 4s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;stroke-dashoffset:0!important}}
+"""
+
+
 def svg(w: int, h: int, t: dict, body: str, label: str) -> str:
     return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg" '
-            f'role="img" aria-label="{esc(label)}">\n<rect width="{w}" height="{h}" fill="{t["paper"]}"/>\n{body}\n</svg>\n')
+            f'role="img" aria-label="{esc(label)}">\n<style>{CSS}</style>\n<rect width="{w}" height="{h}" fill="{t["paper"]}"/>\n{body}\n</svg>\n')
+
+
+def g(cls: str, delay: float, inner: str) -> str:
+    return f'<g class="{cls}" style="animation-delay:{delay:.2f}s">{inner}</g>'
 
 
 def text(x, y, s, t, size=13, color="sub", family=SANS, weight=400, anchor="start", extra=""):
@@ -49,33 +74,38 @@ def backtest(t: dict, x0: int, y0: int, w: int, h: int) -> str:
         var = -2.33 * v * 1.05
         hit = pnl < var
         y1 = mid - pnl * scale
-        body += (f'<line x1="{x:.1f}" y1="{mid}" x2="{x:.1f}" y2="{y1:.1f}" '
-                 f'stroke="{t["accent"] if hit else t["soft"]}" stroke-width="{1.6 if hit else 1.1}"/>')
+        tick = (f'<line x1="{x:.1f}" y1="{mid}" x2="{x:.1f}" y2="{y1:.1f}" '
+                f'stroke="{t["accent"] if hit else t["soft"]}" stroke-width="{1.6 if hit else 1.1}"/>')
+        body += g("gu" if pnl > 0 else "gd", 0.6 + i * 0.012, tick)
         if hit:
             hits.append((x, y1))
         var_path.append(f"{x:.1f},{mid - var * scale:.1f}")
-    body += f'<polyline points="{" ".join(var_path)}" stroke="{t["ink"]}" stroke-width="1.3" fill="none"/>'
+    body += (f'<polyline class="dr" pathLength="1" style="animation-delay:.5s" points="{" ".join(var_path)}" '
+             f'stroke="{t["ink"]}" stroke-width="1.3" fill="none"/>')
     for x, y in hits:
-        body += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="{t["accent"]}"/>'
+        i = round((x - x0) / (w / (n - 1)))
+        body += g("pop", 0.7 + i * 0.012, f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="{t["accent"]}"/>')
+        body += (f'<circle class="pl" style="animation-delay:{3.6 + i * 0.01:.2f}s" cx="{x:.1f}" cy="{y:.1f}" r="2.6" '
+                 f'stroke="{t["accent"]}" fill="none"/>')
     ly = float(var_path[-1].split(",")[1])
-    body += text(x0 + w, ly + 18, "VaR 99 %", t, 11.5, "ink", SANS, 600, "end")
-    body += text(x0, y0 + h + 22, f"Exemple : P&L quotidien face à la VaR 99 %, {len(hits)} dépassements sur {n} jours", t, 11, "faint")
+    body += g("up", 3.0, text(x0 + w, ly + 18, "VaR 99 %", t, 11.5, "ink", SANS, 600, "end"))
+    body += g("up", 3.2, text(x0, y0 + h + 22, f"Exemple : P&L quotidien face à la VaR 99 %, {len(hits)} dépassements sur {n} jours", t, 11, "faint"))
     return body
 
 
 def hero(t: dict) -> str:
-    b = f'<line x1="48" y1="40" x2="1152" y2="40" stroke="{t["ink"]}" stroke-width="2"/>'
-    b += label(48, 64, "Data Science · Risque bancaire", t, "accent")
-    b += label(1152, 64, "Abidjan · ouvert au remote", t, "faint", "end")
-    b += text(46, 134, "Elmas Tresor Oulobo", t, 56, "ink", SERIF, 400, "start", 'letter-spacing="-1"')
-    b += text(48, 176, "Des modèles de risque de crédit, de marché et de", t, 19, "sub", SERIF)
-    b += text(48, 202, "conformité qu'une équipe de validation peut signer.", t, 19, "sub", SERIF)
+    b = g("gx", 0, f'<line x1="48" y1="40" x2="1152" y2="40" stroke="{t["ink"]}" stroke-width="2"/>')
+    b += g("up", 0.2, label(48, 64, "Data Science · Risque bancaire", t, "accent"))
+    b += g("up", 0.3, label(1152, 64, "Abidjan · ouvert au remote", t, "faint", "end"))
+    b += '<clipPath id="nm"><rect x="0" y="84" width="700" height="66"/></clipPath><g clip-path="url(#nm)">'
+    b += g("tk", 0.25, text(46, 134, "Elmas Tresor Oulobo", t, 56, "ink", SERIF, 400, "start", 'letter-spacing="-1"')) + "</g>"
+    b += g("up", 0.6, text(48, 176, "Des modèles de risque de crédit, de marché et de", t, 19, "sub", SERIF))
+    b += g("up", 0.7, text(48, 202, "conformité qu'une équipe de validation peut signer.", t, 19, "sub", SERIF))
     figs = [("307 511", "dossiers de crédit modélisés"), ("4 683", "jours de VaR hors-échantillon"), ("68", "études publiées")]
     for i, (n, cap) in enumerate(figs):
         x = 48 + i * 190
-        b += f'<line x1="{x}" y1="236" x2="{x + 170}" y2="236" stroke="{t["rule"]}"/>'
-        b += text(x, 268, n, t, 26, "ink", SERIF)
-        b += text(x, 288, cap, t, 11.5, "faint")
+        b += g("gx", 0.9 + i * 0.15, f'<line x1="{x}" y1="236" x2="{x + 170}" y2="236" stroke="{t["rule"]}"/>')
+        b += g("up", 1.1 + i * 0.15, text(x, 268, n, t, 26, "ink", SERIF) + text(x, 288, cap, t, 11.5, "faint"))
     b += backtest(t, 700, 92, 452, 180)
     return svg(1200, 320, t, b, "Elmas Tresor Oulobo, Data Scientist risque bancaire")
 
@@ -95,17 +125,16 @@ CARDS = {
 
 def card(t: dict, key: str) -> str:
     eyebrow, code, title, big, cap, rows = CARDS[key]
-    b = f'<line x1="0" y1="2" x2="380" y2="2" stroke="{t["ink"]}" stroke-width="2"/>'
-    b += label(0, 28, eyebrow, t, "accent")
-    b += text(0, 64, code, t, 28, "ink", SERIF)
-    b += text(0, 86, title, t, 13.5, "sub")
-    b += text(0, 150, big, t, 48, "ink", SERIF, 400, "start", 'letter-spacing="-1"')
-    b += text(0, 172, cap, t, 12, "faint")
+    b = g("gx", 0, f'<line x1="0" y1="2" x2="380" y2="2" stroke="{t["ink"]}" stroke-width="2"/>')
+    b += g("up", 0.2, label(0, 28, eyebrow, t, "accent") + text(380, 28, "Lire l'étude →", t, 11.5, "ink", SANS, 600, "end"))
+    b += g("up", 0.35, text(0, 64, code, t, 28, "ink", SERIF) + text(0, 86, title, t, 13.5, "sub"))
+    b += '<clipPath id="bg"><rect x="-4" y="104" width="400" height="58"/></clipPath><g clip-path="url(#bg)">'
+    b += g("tk", 0.6, text(0, 150, big, t, 48, "accent", SERIF, 400, "start", 'letter-spacing="-1"')) + "</g>"
+    b += g("up", 0.9, text(0, 172, cap, t, 12, "faint"))
     for i, r in enumerate(rows):
         y = 210 + i * 24
-        b += f'<line x1="0" y1="{y - 15}" x2="380" y2="{y - 15}" stroke="{t["rule"]}"/>'
-        b += text(0, y, r, t, 12.5, "sub")
-    b += text(380, 28, "Lire l'étude", t, 11.5, "ink", SANS, 600, "end")
+        b += g("gx", 1.0 + i * 0.15, f'<line x1="0" y1="{y - 15}" x2="380" y2="{y - 15}" stroke="{t["rule"]}"/>')
+        b += g("up", 1.1 + i * 0.15, text(0, y, r, t, 12.5, "sub"))
     return svg(428, 312, t, f'<g transform="translate(24 22)">{b}</g>', f"{code}, {title}")
 
 
@@ -115,17 +144,18 @@ DOMAINS = [("Banque, crédit et conformité", 12), ("Marchés, ALM et macro", 10
 
 
 def hub(t: dict) -> str:
-    b = f'<line x1="48" y1="2" x2="1152" y2="2" stroke="{t["ink"]}" stroke-width="2"/>'
-    b += label(48, 30, "DataScience Hub", t, "accent")
-    b += text(48, 66, "68 études, un dépôt chacune, tests et notebook compris", t, 24, "ink", SERIF)
+    b = g("gx", 0, f'<line x1="48" y1="2" x2="1152" y2="2" stroke="{t["ink"]}" stroke-width="2"/>')
+    b += g("up", 0.15, label(48, 30, "DataScience Hub", t, "accent"))
+    b += g("up", 0.3, text(48, 66, "68 études, un dépôt chacune, tests et notebook compris", t, 24, "ink", SERIF))
     x_bar, unit = 330, 52
     for i, (name, n) in enumerate(DOMAINS):
         y = 106 + i * 26
         bank = i < 2
-        b += text(48, y + 4, name, t, 13, "ink" if bank else "sub")
-        b += f'<rect x="{x_bar}" y="{y - 8}" width="{n * unit}" height="14" fill="{t["accent"] if bank else t["soft"]}"/>'
-        b += text(x_bar + n * unit + 10, y + 4, str(n), t, 13, "ink", SANS, 600)
-    b += text(48, 352, "En couleur : les domaines bancaires. Chaque étude a son protocole anti-fuite et se relance en une commande.", t, 11.5, "faint")
+        d = 0.5 + i * 0.12
+        b += g("up", d, text(48, y + 4, name, t, 13, "ink" if bank else "sub"))
+        b += g("gx", d + 0.1, f'<rect x="{x_bar}" y="{y - 8}" width="{n * unit}" height="14" fill="{t["accent"] if bank else t["soft"]}"/>')
+        b += g("up", d + 0.9, text(x_bar + n * unit + 10, y + 4, str(n), t, 13, "ink", SANS, 600))
+    b += g("up", 2.2, text(48, 352, "En couleur : les domaines bancaires. Chaque étude a son protocole anti-fuite et se relance en une commande.", t, 11.5, "faint"))
     return svg(1200, 370, t, b, "DataScience Hub : 68 études réparties en 9 domaines")
 
 
@@ -139,16 +169,16 @@ LATEST = [
 
 
 def latest(t: dict) -> str:
-    b = label(48, 22, "Cinq nouvelles études", t, "faint")
+    b = g("up", 0, label(48, 22, "Cinq nouvelles études", t, "faint"))
     col = 1104 / 5
     for i, (code, dom, big, lines) in enumerate(LATEST):
-        x = 48 + i * col
-        b += f'<line x1="{x}" y1="44" x2="{x + col - 28}" y2="44" stroke="{t["ink"]}" stroke-width="1.5"/>'
-        b += text(x, 72, code, t, 13, "ink", SANS, 600, "start", 'letter-spacing="1.2"')
-        b += text(x + col - 28, 72, dom, t, 12, "faint", SERIF, 400, "end", 'font-style="italic"')
-        b += text(x - 1, 124, big, t, 36, "accent" if i == 0 else "ink", SERIF, 400, "start", 'letter-spacing="-0.5"')
-        for k, line in enumerate(lines):
-            b += text(x, 156 + k * 18, line, t, 12.5, "sub", SERIF)
+        x, d = 48 + i * col, 0.2 + i * 0.18
+        b += g("gx", d, f'<line x1="{x}" y1="44" x2="{x + col - 28}" y2="44" stroke="{t["ink"]}" stroke-width="1.5"/>')
+        b += g("up", d + 0.15, text(x, 72, code, t, 13, "ink", SANS, 600, "start", 'letter-spacing="1.2"')
+               + text(x + col - 28, 72, dom, t, 12, "faint", SERIF, 400, "end", 'font-style="italic"'))
+        b += f'<clipPath id="c{i}"><rect x="{x - 4}" y="84" width="{col}" height="52"/></clipPath><g clip-path="url(#c{i})">'
+        b += g("tk", d + 0.35, text(x - 1, 124, big, t, 36, "accent" if i == 0 else "ink", SERIF, 400, "start", 'letter-spacing="-0.5"')) + "</g>"
+        b += g("up", d + 0.6, "".join(text(x, 156 + k * 18, line, t, 12.5, "sub", SERIF) for k, line in enumerate(lines)))
     return svg(1200, 200, t, b, "Cinq nouvelles études du DataScience Hub")
 
 
