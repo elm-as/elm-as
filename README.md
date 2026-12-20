@@ -70,7 +70,7 @@ Chaque étude vient avec son protocole anti-fuite, ses tests `pytest`, un notebo
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/latest-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/latest-light.svg" />
-  <img src="./assets/latest-dark.svg" alt="Cinq dernières études : OBSYN, CRVAN, HHPWR, NWSPP, EUSTX" width="100%" />
+  <img src="./assets/latest-dark.svg" alt="Cinq nouvelles études : OBSYN, CRVAN, HHPWR, NWSPP, EUSTX" width="100%" />
 </picture>
 </a>
 

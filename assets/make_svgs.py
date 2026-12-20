@@ -130,41 +130,26 @@ def hub(t: dict) -> str:
 
 
 LATEST = [
-    ("Santé", "OBSYN", "Obésité, 76 % de lignes inventées", ("toutes lignes", 85.3, "85,3 %"), ("lignes réelles", 52.4, "52,4 %"),
-     "Le score publié note surtout", "des lignes générées par SMOTE."),
-    ("Assurance", "CRVAN", "Concours CoIL 2000, rejoué", ("gagnant 2000", 121, "121"), ("LightGBM", 119, "119"),
-     "Assurés trouvés sur 800 envois :", "l'écart reste dans le bruit."),
-    ("Énergie", "HHPWR", "Prévision horaire d'un foyer", ("semaine passée", 0.577, "0,577"), ("LightGBM", 0.417, "0,417"),
-     "Erreur en kWh par heure,", "−28 % à minuit pour J+1."),
-    ("Médias", "NWSPP", "Popularité de 39 644 articles", ("aléatoire", 0.738, "0,738"), ("futur", 0.738, "0,738"),
-     "AUC identique dans le temps, mais", "l'étiquette dépend de l'âge."),
-    ("Data Eng.", "EUSTX", "Chômage Eurostat, DuckDB + dbt", ("publié", 6.2, "6,2 %"), ("reconstruit", 6.25, "6,25 %"),
-     "UE27 refaite depuis les 27 pays :", "0,028 pt d'écart moyen."),
+    ("OBSYN", "Santé", "85 → 52 %", ["Exactitude sur les seules", "réponses réelles du sondage."]),
+    ("CRVAN", "Assurance", "119 / 800", ["Assurés trouvés, au niveau", "du gagnant de 2000 (121)."]),
+    ("HHPWR", "Énergie", "−28 %", ["D'erreur sur la prévision", "horaire d'un foyer à J+1."]),
+    ("NWSPP", "Médias", "0,738", ["AUC identique en test", "aléatoire et dans le futur."]),
+    ("EUSTX", "Data Eng.", "0,03 pt", ["Écart entre l'UE27 publiée", "et celle refaite des 27 pays."]),
 ]
 
 
 def latest(t: dict) -> str:
-    b = f'<line x1="48" y1="2" x2="1152" y2="2" stroke="{t["ink"]}" stroke-width="2"/>'
-    b += label(48, 30, "Dernières études · décembre 2026", t, "accent")
-    b += label(1152, 30, "en couleur : le résultat de l'étude", t, "faint", "end")
+    b = label(48, 22, "Cinq nouvelles études", t, "faint")
     col = 1104 / 5
-    for i, (dom, code, title, before, after, cap1, cap2) in enumerate(LATEST):
+    for i, (code, dom, big, lines) in enumerate(LATEST):
         x = 48 + i * col
-        if i:
-            b += f'<line x1="{x - 14}" y1="52" x2="{x - 14}" y2="262" stroke="{t["rule"]}"/>'
-        b += label(x, 62, dom, t, "faint")
-        b += text(x, 94, code, t, 26, "ink", SERIF)
-        b += text(x, 116, title, t, 11.5, "sub")
-        top = max(before[1], after[1])
-        for j, (name, v, shown) in enumerate((before, after)):
-            y = 144 + j * 34
-            w = (col - 40) * v / top
-            b += text(x, y, name, t, 10.5, "faint")
-            b += f'<rect x="{x}" y="{y + 6}" width="{w:.1f}" height="9" fill="{t["accent"] if j else t["soft"]}"/>'
-            b += text(x + col - 30, y, shown, t, 12, "ink" if j else "sub", SANS, 600 if j else 400, "end")
-        b += text(x, 238, cap1, t, 11, "sub")
-        b += text(x, 254, cap2, t, 11, "sub")
-    return svg(1200, 280, t, b, "Cinq dernières études du DataScience Hub")
+        b += f'<line x1="{x}" y1="44" x2="{x + col - 28}" y2="44" stroke="{t["ink"]}" stroke-width="1.5"/>'
+        b += text(x, 72, code, t, 13, "ink", SANS, 600, "start", 'letter-spacing="1.2"')
+        b += text(x + col - 28, 72, dom, t, 12, "faint", SERIF, 400, "end", 'font-style="italic"')
+        b += text(x - 1, 124, big, t, 36, "accent" if i == 0 else "ink", SERIF, 400, "start", 'letter-spacing="-0.5"')
+        for k, line in enumerate(lines):
+            b += text(x, 156 + k * 18, line, t, 12.5, "sub", SERIF)
+    return svg(1200, 200, t, b, "Cinq nouvelles études du DataScience Hub")
 
 
 for name, t in THEMES.items():
