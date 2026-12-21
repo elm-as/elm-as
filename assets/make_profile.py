@@ -1,248 +1,218 @@
-"""Profile visuals: python assets/make_profile.py  (writes SVG files next to this script).
+"""Profile visuals as a market-data terminal: python assets/make_profile.py
 
-Dark cards, soft colour glows and looping SMIL animations (SMIL keeps running inside <img>,
-which is how GitHub shows README images). No workflow needed: the files are static.
+Black screen, one amber ink, monospace. Studies are shown like quoted securities: a ticker tape,
+quote panels, a sector heatmap of the hub and function keys for contact. Looping SMIL animations
+(they keep running inside <img>, which is how GitHub shows README images).
 """
-import random
 from pathlib import Path
 
 OUT = Path(__file__).parent
-SANS = "'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif"
-MONO = "'JetBrains Mono', 'Cascadia Code', Consolas, monospace"
-C = dict(bg="#090D14", card="#0F1622", line="#1E2A3B", text="#E8EEF5", sub="#9AA8BA", faint="#5C6B80",
-         teal="#2FD3B0", coral="#FF6B57", mute="#3A4B60")
+MONO = "'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace"
+C = dict(bg="#0B0A08", panel="#121009", rule="#3A2F14", amber="#FFB000", dim="#9C7A2E", faint="#6B5520",
+         paper="#F3E9D2")
 
 
 def esc(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def t(x, y, s, size=14, color="text", weight=400, family=SANS, anchor="start", extra=""):
-    col = C.get(color, color)
-    return (f'<text x="{x}" y="{y}" fill="{col}" font-family="{family}" font-size="{size}" '
+def t(x, y, s, size=16, color="amber", weight=400, anchor="start", extra=""):
+    return (f'<text x="{x}" y="{y}" fill="{C[color]}" font-family="{MONO}" font-size="{size}" '
             f'font-weight="{weight}" text-anchor="{anchor}" {extra}>{esc(s)}</text>')
 
 
-def rise(delay: float, inner: str) -> str:
-    """Fade and slide up once on load (SMIL, frozen at the end)."""
-    return (f'<g opacity="0">{inner}'
-            f'<animate attributeName="opacity" from="0" to="1" begin="{delay}s" dur=".7s" fill="freeze"/>'
-            f'<animateTransform attributeName="transform" type="translate" from="0 12" to="0 0" begin="{delay}s" '
-            f'dur=".7s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1"/></g>')
-
-
-def glows(w: int, h: int, spots) -> str:
-    """Blurred colour spots drifting slowly forever."""
-    out = '<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>'
-    for i, (x, y, r, col, op) in enumerate(spots):
-        dx, dy = (40, -25) if i % 2 else (-35, 30)
-        out += (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{C[col]}" opacity="{op}" filter="url(#blur)">'
-                f'<animateTransform attributeName="transform" type="translate" values="0 0;{dx} {dy};0 0" '
-                f'dur="{18 + 5 * i}s" repeatCount="indefinite"/></circle>')
-    return out
-
-
-def grid(w: int, h: int, step: int = 32) -> str:
-    return (f'<pattern id="grid" width="{step}" height="{step}" patternUnits="userSpaceOnUse">'
-            f'<path d="M{step} 0H0V{step}" stroke="{C["line"]}" stroke-width=".6" opacity=".55"/></pattern>'
-            f'<rect width="{w}" height="{h}" fill="url(#grid)"/>')
-
-
-def frame(w: int, h: int, body: str, label: str, spots=(), with_grid=True) -> str:
+def screen(w: int, h: int, body: str, label: str) -> str:
+    """Terminal screen with faint scanlines."""
+    lines = ('<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">'
+             '<rect width="4" height="1" fill="#000" opacity=".3"/></pattern>')
     return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg" '
-            f'role="img" aria-label="{esc(label)}"><defs><clipPath id="round"><rect width="{w}" height="{h}" rx="18"/>'
-            f'</clipPath></defs><g clip-path="url(#round)"><rect width="{w}" height="{h}" fill="{C["bg"]}"/>'
-            f'{glows(w, h, spots)}{grid(w, h) if with_grid else ""}{body}</g>'
-            f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="17.5" stroke="{C["line"]}"/></svg>\n')
+            f'role="img" aria-label="{esc(label)}"><defs>{lines}</defs><rect width="{w}" height="{h}" fill="{C["bg"]}"/>'
+            f'{body}<rect width="{w}" height="{h}" fill="url(#scan)"/>'
+            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" stroke="{C["rule"]}" stroke-width="2"/></svg>\n')
 
 
-def pulse_dot(x, y, col="teal", r=4) -> str:
-    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{C[col]}"/>'
-            f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="{C[col]}" stroke-width="1.5">'
-            f'<animate attributeName="r" values="{r};{r * 3.2}" dur="2s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values=".9;0" dur="2s" repeatCount="indefinite"/></circle>')
+def bar(y: int, w: int, left: str, right: str) -> str:
+    """Amber title bar with dark text, as on a terminal panel header."""
+    return (f'<rect x="0" y="{y}" width="{w}" height="32" fill="{C["amber"]}"/>'
+            + t(16, y + 22, left, 16, "bg", 700) + t(w - 16, y + 22, right, 16, "bg", 700, "end"))
 
 
-def chip(x, y, label, col="teal", w=None) -> str:
-    w = w or 30 + len(label) * 8.6
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="30" rx="15" fill="{C["card"]}" stroke="{C["line"]}"/>'
-            + pulse_dot(x + 16, y + 15, col, 3.5) + t(x + 30, y + 20, label, 13, "sub", 600, MONO, extra='letter-spacing="1.2"'))
+def cursor(x, y, h=22) -> str:
+    return (f'<rect x="{x}" y="{y - h + 4}" width="{h * .5:.0f}" height="{h}" fill="{C["amber"]}">'
+            f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></rect>')
 
 
-def var_ticker(x0, y0, w, h) -> str:
-    """Endless P&L tape against a 99 % VaR band; breaches in coral. Simulated, seeded."""
-    rng = random.Random(11)
-    n, step, vol, bars = 150, 6, 1.0, []
-    for i in range(n):
-        vol = 0.93 * vol + 0.07 * (2.3 if 60 < i < 85 else 0.85) + rng.gauss(0, .02)
-        bars.append((rng.gauss(0, 1) * vol, vol))
-    mid, k = y0 + h * 0.45, h / 9
-    tape, var_pts = "", []
-    for rep in range(2):
-        for i, (pnl, v) in enumerate(bars):
-            x = x0 + (rep * n + i) * step
-            var = -2.33 * v
-            hit = pnl < var
-            y1 = mid - pnl * k
-            col = C["coral"] if hit else C["mute"]
-            tape += f'<rect x="{x:.1f}" y="{min(mid, y1):.1f}" width="3" height="{abs(y1 - mid) + .5:.1f}" rx="1" fill="{col}" opacity="{1 if hit else .9}"/>'
-            if hit:
-                tape += f'<circle cx="{x + 1.5:.1f}" cy="{y1:.1f}" r="3.5" fill="{C["coral"]}"><animate attributeName="r" values="3;5.5;3" dur="1.6s" repeatCount="indefinite"/></circle>'
-            var_pts.append(f"{x + 1.5:.1f},{mid - var * k:.1f}")
-    tape += f'<polyline points="{" ".join(var_pts)}" stroke="{C["teal"]}" stroke-width="2" fill="none" stroke-linejoin="round"/>'
-    span = n * step
-    body = (f'<clipPath id="tape"><rect x="{x0}" y="{y0}" width="{w}" height="{h}"/></clipPath>'
-            f'<g clip-path="url(#tape)"><line x1="{x0}" y1="{mid}" x2="{x0 + w}" y2="{mid}" stroke="{C["line"]}"/>'
-            f'<g>{tape}<animateTransform attributeName="transform" type="translate" from="0 0" to="-{span} 0" '
-            f'dur="30s" repeatCount="indefinite"/></g></g>'
-            f'<linearGradient id="fadeL"><stop offset="0" stop-color="{C["card"]}"/><stop offset="1" stop-color="{C["card"]}" stop-opacity="0"/></linearGradient>'
-            f'<rect x="{x0}" y="{y0}" width="40" height="{h}" fill="url(#fadeL)"/>')
-    body += t(x0, y0 - 14, "P&L QUOTIDIEN · VaR 99 %", 13, "faint", 600, MONO, extra='letter-spacing="1.5"')
-    body += (f'<circle cx="{x0 + w - 52}" cy="{y0 - 18}" r="4" fill="{C["coral"]}"><animate attributeName="opacity" '
-             f'values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle>' + t(x0 + w, y0 - 14, "LIVE", 13, "coral", 700, MONO, "end"))
-    body += t(x0, y0 + h + 22, "simulation · ligne = VaR 99 % · rouge = dépassement", 13, "faint", 400, MONO)
-    return body
+def flash(x, y, w, h, begin, period) -> str:
+    """A row that lights up briefly, like a quote being updated."""
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{C["amber"]}" opacity="0">'
+            f'<animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.06;.2;1" dur="{period}s" '
+            f'begin="{begin}s" repeatCount="indefinite"/></rect>')
+
+
+QUOTES = [("CRDPD", "Crédit", "PD Stage 2 / 1", "×2,3"), ("MRVAR", "Marché", "capital VaR", "−10 %"),
+          ("BSSTE", "Banques", "AUC faillite", "0,86"), ("AMLGM", "LCB-FT", "fausses alertes", "−88 %"),
+          ("LGDIF", "Crédit", "MAE LGD", "0,065"), ("PCCF", "Fraude", "AUC Kaggle", "0,953")]
 
 
 def hero() -> str:
-    b = chip(60, 52, "DATA SCIENTIST · RISQUE BANCAIRE", "teal", 300)
-    b += rise(.1, t(60, 124, "Bonjour, je suis", 24, "sub", 400))
-    b += rise(.25, t(58, 186, "Elmas Tresor Oulobo", 54, "text", 700, extra='letter-spacing="-1"'))
-    b += (f'<linearGradient id="ul" x1="0" x2="1"><stop offset="0" stop-color="{C["teal"]}"/><stop offset="1" stop-color="{C["teal"]}" stop-opacity="0"/></linearGradient>'
-          f'<rect x="60" y="204" width="0" height="3" rx="1.5" fill="url(#ul)"><animate attributeName="width" from="0" to="520" begin=".5s" dur="1.2s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1"/></rect>')
-    b += rise(.6, t(60, 242, "Crédit · Marché · Conformité · Validation de modèles", 21, "text", 500))
-    b += rise(.7, t(60, 270, "Des modèles de risque qu'une équipe de validation peut signer.", 17, "sub"))
-    stats = [("307 511", "dossiers de crédit", "teal"), ("4 683", "jours de VaR testés", "teal"), ("68", "études publiées", "teal")]
-    for i, (n, cap, col) in enumerate(stats):
-        x = 60 + i * 172
-        card = (f'<rect x="{x}" y="304" width="160" height="66" rx="12" fill="{C["card"]}" stroke="{C["line"]}"/>'
-                f'<rect x="{x}" y="318" width="3" height="34" rx="1.5" fill="{C[col]}"/>'
-                + t(x + 16, 334, n, 22, "text", 700) + t(x + 16, 356, cap, 13, "sub"))
-        b += rise(.9 + i * .12, card)
-    b += f'<rect x="680" y="70" width="470" height="290" rx="16" fill="{C["card"]}" opacity=".82" stroke="{C["line"]}"/>'
-    b += var_ticker(704, 112, 422, 196)
-    return frame(1200, 400, b, "Elmas Tresor Oulobo, Data Scientist risque bancaire",
-                 [(180, 60, 170, "teal", .22), (1050, 330, 190, "teal", .08)])
+    w, h = 1200, 440
+    b = bar(0, w, "ELMAS <GO>  PROFIL", "ABIDJAN · OUVERT AU REMOTE")
+    keys = ["1 CRÉDIT", "2 MARCHÉ", "3 LCB-FT", "4 VALIDATION", "5 HUB"]
+    x = 16
+    for k in keys:
+        kw = 20 + len(k) * 10
+        b += f'<rect x="{x}" y="46" width="{kw}" height="30" fill="{C["panel"]}" stroke="{C["dim"]}"/>' + t(x + 10, 66, k, 15, "amber", 700)
+        x += kw + 10
+    b += t(40, 156, "ELMAS TRESOR", 54, "paper", 700, extra='letter-spacing="2"')
+    b += t(40, 218, "OULOBO", 54, "paper", 700, extra='letter-spacing="2"') + cursor(276, 218, 46)
+    b += t(40, 264, "Data scientist, risque bancaire.", 21, "amber")
+    b += t(40, 296, "Des modèles qu'une équipe de", 19, "dim")
+    b += t(40, 322, "validation peut signer.", 19, "dim")
+    stats = [("DOSSIERS", "307 511"), ("JOURS VaR", "4 683"), ("ÉTUDES", "68")]
+    for i, (k, v) in enumerate(stats):
+        x = 40 + i * 175
+        b += t(x, 368, k, 14, "faint", 700, extra='letter-spacing="1.5"') + t(x, 402, v, 30, "amber", 700)
+    px, pw = 600, 570
+    b += f'<rect x="{px}" y="100" width="{pw}" height="310" fill="{C["panel"]}" stroke="{C["rule"]}"/>'
+    b += t(px + 16, 128, "ÉTUDE", 14, "faint", 700) + t(px + 120, 128, "SECTEUR", 14, "faint", 700)
+    b += t(px + 250, 128, "INDICATEUR", 14, "faint", 700) + t(px + pw - 16, 128, "VALEUR", 14, "faint", 700, "end")
+    b += f'<line x1="{px + 12}" y1="140" x2="{px + pw - 12}" y2="140" stroke="{C["rule"]}"/>'
+    for i, (code, sector, what, val) in enumerate(QUOTES):
+        y = 174 + i * 38
+        b += flash(px + 4, y - 26, pw - 8, 36, i * 1.4, 8.4)
+        b += t(px + 16, y, code, 18, "paper", 700) + t(px + 120, y, sector, 16, "dim")
+        b += t(px + 250, y, what, 16, "dim") + t(px + pw - 16, y, val, 20, "amber", 700, "end")
+    return screen(w, h, b, "Elmas Tresor Oulobo, data scientist risque bancaire")
 
 
-def section(num: str, title: str, sub: str) -> str:
-    b = t(40, 52, num, 16, "teal", 700, MONO, extra='letter-spacing="2"')
-    b += t(88, 50, title, 26, "text", 700)
-    b += t(88, 76, sub, 16, "sub")
-    b += f'<path id="trk" d="M760 46H1160" stroke="{C["line"]}" stroke-width="2"/>'
-    b += (f'<circle r="4" fill="{C["teal"]}"><animateMotion dur="4s" repeatCount="indefinite" path="M760 46H1160"/></circle>'
-          f'<circle r="10" fill="{C["teal"]}" opacity=".25"><animateMotion dur="4s" repeatCount="indefinite" path="M760 46H1160"/></circle>')
-    return frame(1200, 96, b, f"{num} {title}", [(1000, 40, 120, "teal", .14)], with_grid=False)
+TAPE = ["CRDPD ×2,3 PD", "MRVAR −10 % capital", "BSSTE 0,86 AUC", "AMLGM −88 % alertes", "LGDIF 0,065 MAE",
+        "PCCF 0,953 AUC", "CRVAN 119/800", "HHPWR −28 % erreur", "NWSPP 0,738 AUC", "EUSTX 0,03 pt",
+        "OBSYN 85→52 %", "HUB 68 études"]
 
 
-def project(code, title, desc, metric, cap, tags, col) -> str:
-    w, h = 590, 250
-    b = (f'<rect x="28" y="28" width="52" height="52" rx="12" fill="{C[col]}" fill-opacity=".12" stroke="{C[col]}" stroke-opacity=".45"/>'
-         + t(54, 61, code[:3], 16, col, 700, MONO, "middle"))
-    b += (f'<rect x="28" y="28" width="52" height="52" rx="12" fill="none" stroke="{C[col]}">'
-          f'<animate attributeName="stroke-opacity" values=".8;0;.8" dur="3s" repeatCount="indefinite"/></rect>')
-    b += t(96, 50, code, 24, "text", 700) + t(96, 74, title, 16, "sub", 400, MONO)
-    b += (f'<circle cx="548" cy="54" r="17" fill="{C["card"]}" stroke="{C["line"]}"/>'
-          f'<path d="M542 60l12-12M545 48h9v9" stroke="{C["sub"]}" stroke-width="1.8" stroke-linecap="round"/>')
-    for i, line in enumerate(desc):
-        b += t(28, 120 + i * 24, line, 16.5, "sub")
-    b += t(562, 192, metric, 38, "text", 700, SANS, "end", 'letter-spacing="-.5"') + t(562, 216, cap, 14, "sub", 400, SANS, "end")
-    x = 28
-    for tag in tags:
-        tw = 20 + len(tag) * 8.2
-        b += (f'<rect x="{x}" y="192" width="{tw}" height="30" rx="7" fill="{C[col]}" fill-opacity=".08" stroke="{C[col]}" stroke-opacity=".35"/>'
-              + t(x + tw / 2, 212, tag, 13, col, 600, MONO, "middle"))
-        x += tw + 8
-    b += (f'<linearGradient id="sweep" x1="0" x2="1"><stop offset="0" stop-color="{C[col]}" stop-opacity="0"/>'
-          f'<stop offset=".5" stop-color="{C[col]}"/><stop offset="1" stop-color="{C[col]}" stop-opacity="0"/></linearGradient>'
-          f'<rect x="-200" y="0" width="200" height="2" fill="url(#sweep)"><animate attributeName="x" from="-200" to="{w}" dur="5s" repeatCount="indefinite"/></rect>')
-    return frame(w, h, b, f"{code}, {title}", [(60, 0, 110, col, .12)], with_grid=False)
+def tape() -> str:
+    w, h = 1200, 54
+    item_w = 300
+    row = ""
+    for rep in range(2):
+        for i, s in enumerate(TAPE):
+            x = 20 + (rep * len(TAPE) + i) * item_w
+            code, rest = s.split(" ", 1)
+            row += (f'<rect x="{x}" y="20" width="9" height="9" fill="{C["amber"]}"/>' + t(x + 20, 33, code, 18, "paper", 700)
+                    + t(x + 28 + len(code) * 11, 33, rest, 18, "amber"))
+    span = len(TAPE) * item_w
+    b = (f'<g>{row}<animateTransform attributeName="transform" type="translate" from="0 0" to="-{span} 0" '
+         f'dur="48s" repeatCount="indefinite"/></g>')
+    return screen(w, h, b, "Bandeau des études : " + " · ".join(TAPE))
 
 
-DOMAINS = [("Banque, crédit et conformité", 12, "teal"), ("Marchés, ALM et macro", 10, "teal"),
-           ("Industrie, énergie et matériaux", 10, "mute"), ("Client, commerce et société", 10, "mute"),
-           ("Santé et capteurs", 7, "mute"), ("BI et data engineering", 7, "mute"),
-           ("Environnement et mobilité", 5, "mute"), ("Assurance et actuariat", 4, "mute"),
-           ("Data science sur entrepôts", 3, "mute")]
+SECTORS = [("BANQUE · CRÉDIT", "CCARP CRDPD LGDIF CBKEW PCCF CRDFX AMLGM BCCRI BNBOR BKMTL TLMKT ATMLO", True),
+           ("MARCHÉS · MACRO", "MRVAR YCFMD DEPRN BSSTE PTFOS EQPRD INFMD RCPRB GCMDL FINSG", True),
+           ("INDUSTRIE", "CBMX GTNOX ERGF ENAPL OCCDT CNCST SPCTC WNQLT NIDSZ HHPWR", False),
+           ("CLIENT · SOCIÉTÉ", "CLVBG OSPIN SCLDO HTLBK APSAT HPAVM STDPF ADLTF GGVCF NWSPP", False),
+           ("SANTÉ", "PNEUM CHDCF HREOP PKTLM HARSM ISML OBSYN", False),
+           ("DATA ENG.", "NYTLC UKPPD WBDEV DVBKE CIGBR USGEQ EUSTX", False),
+           ("ENVIRONNEMENT", "AQPMB AIRQL CVTYP BKSHR MTTRF", False),
+           ("ASSURANCE", "MTPLP LRSCP AGCRS CRVAN", False),
+           ("ENTREPÔTS", "CIFCT DVDMD WBLEX", False)]
+LAYOUT = [(0, 0, 4), (4, 0, 4), (8, 0, 4), (12, 0, 4), (0, 1, 4), (4, 1, 4), (8, 1, 3), (11, 1, 2), (13, 1, 3)]
 
 
-def hub() -> str:
-    b = t(40, 56, "68", 56, "text", 700) + t(130, 38, "études publiées, un dépôt chacune", 19, "text", 600)
-    b += t(128, 62, "tests pytest, notebook exécuté et protocole anti-fuite pour chacune", 15, "sub")
-    b += chip(905, 26, "9 DOMAINES · 1 HUB", "teal", 250)
-    x0, unit = 340, 56
-    for i, (name, n, col) in enumerate(DOMAINS):
-        y = 104 + i * 28
-        d = .2 + i * .1
-        b += t(40, y + 14, name, 16, "sub")
-        b += f'<rect x="{x0}" y="{y}" width="{12 * unit}" height="16" rx="8" fill="{C["card"]}"/>'
-        b += (f'<rect x="{x0}" y="{y}" width="0" height="16" rx="8" fill="{C[col]}" fill-opacity=".85">'
-              f'<animate attributeName="width" from="0" to="{n * unit}" begin="{d}s" dur="1.1s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1"/></rect>')
-        b += t(x0 + 12 * unit + 22, y + 14, str(n), 16, "text", 700, MONO)
-    b += (f'<linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
-          f'<stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
-          f'<clipPath id="bars"><rect x="{x0}" y="100" width="{12 * unit}" height="250"/></clipPath>'
-          f'<g clip-path="url(#bars)"><rect x="{x0 - 120}" y="100" width="120" height="250" fill="url(#shine)">'
-          f'<animate attributeName="x" from="{x0 - 120}" to="{x0 + 12 * unit}" begin="2s" dur="3.5s" repeatCount="indefinite"/></rect></g>')
-    return frame(1200, 360, b, "DataScience Hub : 68 études réparties en 9 domaines",
-                 [(1100, 60, 160, "teal", .12)])
+def heatmap() -> str:
+    """Sector heatmap: one block per domain, one cell per study."""
+    w, h = 1200, 455
+    b = bar(0, w, "HUB <GO>  CARTE DES 68 ÉTUDES", "9 SECTEURS")
+    cw, ch, ox, gap = 70.5, 56, 36, 4
+    band_y = [82, 82 + 3 * ch + 44]
+    k = 0
+    for (name, codes, bank), (gx, band, cols) in zip(SECTORS, LAYOUT):
+        x0, y0 = ox + gx * cw, band_y[band]
+        b += t(x0 + 2, y0 - 10, name, 13, "dim", 700, extra='letter-spacing="1"')
+        for j, code in enumerate(codes.split()):
+            cx, cy = x0 + (j % cols) * cw, y0 + (j // cols) * ch
+            fill, ink = (C["amber"], "bg") if bank else (C["panel"], "amber")
+            b += f'<rect x="{cx:.1f}" y="{cy}" width="{cw - gap}" height="{ch - gap}" fill="{fill}" stroke="{C["rule"]}"/>'
+            b += t(cx + (cw - gap) / 2, cy + 32, code, 15, ink, 700, "middle")
+            b += (f'<rect x="{cx:.1f}" y="{cy}" width="{cw - gap}" height="{ch - gap}" fill="{C["paper"]}" opacity="0">'
+                  f'<animate attributeName="opacity" values="0;.4;0;0" keyTimes="0;.02;.08;1" dur="17s" '
+                  f'begin="{(k * 3.7) % 17:.1f}s" repeatCount="indefinite"/></rect>')
+            k += 1
+    b += t(36, h - 22, "■ plein : études bancaires (22)    □ chaque case est un dépôt testé, avec notebook", 15, "dim")
+    return screen(w, h, b, "Carte des 68 études du DataScience Hub, par secteur")
 
 
-LATEST = [("OBSYN", "Santé", "85 → 52 %", ["d'exactitude, sur les", "seules vraies réponses"]),
-          ("CRVAN", "Assurance", "119 / 800", ["assurés trouvés,", "le gagnant 2000 : 121"]),
-          ("HHPWR", "Énergie", "−28 %", ["d'erreur sur la prévision", "horaire du lendemain"]),
-          ("NWSPP", "Médias", "0,738", ["AUC identique en test", "aléatoire et futur"]),
-          ("EUSTX", "Data Eng.", "0,03 pt", ["d'écart, UE27 publiée", "et refaite (27 pays)"])]
+CARDS = {
+    "crdpd": ("CRDPD", "CRÉDIT", "PD, scorecard, IFRS 9", "×2,3", "défaut S2 / S1",
+              [("DONNÉES", "307 511 dossiers"), ("MODÈLES", "scorecard, LightGBM"), ("SORTIE", "staging, ECL")]),
+    "mrvar": ("MRVAR", "MARCHÉ", "VaR, ES, backtests Bâle", "−10 %", "de capital",
+              [("DONNÉES", "4 683 jours testés"), ("MODÈLES", "5 moteurs VaR/ES"), ("TESTS", "Kupiec, Acerbi")]),
+    "bsste": ("BSSTE", "BANQUES", "Stress test, faillites", "0,86", "AUC hors-temps",
+              [("DONNÉES", "Call Reports FDIC"), ("CAS", "588 faillites"), ("CHOC", "taux +300 pb")]),
+    "amlgm": ("AMLGM", "LCB-FT", "Blanchiment sur graphe", "−88 %", "fausses alertes",
+              [("DONNÉES", "5 M de virements"), ("MODÈLES", "motifs, GraphSAGE"), ("FACE À", "règles à seuil")]),
+    "lgdif": ("LGDIF", "CRÉDIT", "LGD et recouvrement", "0,065", "MAE hors-temps",
+              [("DONNÉES", "5 627 défauts"), ("MODÈLE", "ZOIB bimodal"), ("STRESS", "ECL +77 %")]),
+    "lsfb": ("LSFB", "TEMPS RÉEL", "Langue des signes live", "52 %", "top-1, 250 signes",
+             [("TEST", "signeurs inédits"), ("MODÈLE", "PyTorch, MediaPipe"), ("SORTIE", "confiance calibrée")]),
+}
+
+
+def card(code, sector, title, value, cap, fields) -> str:
+    w, h = 590, 310
+    b = bar(0, w, f"{code} <ÉTUDE>", sector)
+    b += t(22, 80, title, 23, "paper", 700)
+    for i, (k, v) in enumerate(fields):
+        y = 132 + i * 40
+        b += t(22, y, k, 15, "faint", 700) + t(22, y + 22 - 22, "", 1)
+        b += t(130, y, v, 18, "amber")
+        b += f'<line x1="22" y1="{y + 14}" x2="366" y2="{y + 14}" stroke="{C["rule"]}" stroke-dasharray="2 5"/>'
+    b += f'<rect x="384" y="100" width="186" height="150" fill="{C["panel"]}" stroke="{C["rule"]}"/>'
+    b += t(477, 186, value, 46, "amber", 700, "middle") + t(477, 222, cap, 15, "dim", 400, "middle")
+    b += flash(385, 101, 184, 148, 0, 6)
+    repo = "lsfb-live" if code == "LSFB" else code
+    b += t(22, 288, f"elm-as/{repo}", 16, "faint") + t(w - 22, 288, "OUVRIR >", 16, "amber", 700, "end")
+    return screen(w, h, b, f"{code}, {title}")
+
+
+LOG = [("OBSYN", "SANTÉ", "85 → 52 %", "exactitude, vraies réponses"),
+       ("CRVAN", "ASSURANCE", "119 / 800", "assurés trouvés (2000 : 121)"),
+       ("HHPWR", "ÉNERGIE", "−28 %", "erreur, prévision horaire"),
+       ("NWSPP", "MÉDIAS", "0,738", "AUC aléatoire = futur"),
+       ("EUSTX", "DATA ENG.", "0,03 pt", "UE27 publiée vs refaite")]
 
 
 def latest() -> str:
-    b = t(40, 48, "NOUVEAU", 15, "teal", 700, MONO, extra='letter-spacing="2"') + t(140, 48, "Cinq études ajoutées en décembre 2026", 20, "text", 600)
-    cw = 216
-    for i, (code, dom, big, lines) in enumerate(LATEST):
-        x = 40 + i * (cw + 10)
-        tile = (f'<rect x="{x}" y="72" width="{cw}" height="160" rx="14" fill="{C["card"]}" stroke="{C["line"]}"/>'
-                f'<rect x="{x}" y="72" width="{cw}" height="160" rx="14" fill="none" stroke="{C["teal"]}" stroke-opacity="0">'
-                f'<animate attributeName="stroke-opacity" values="0;.8;0" dur="10s" begin="{i * 2}s" repeatCount="indefinite"/></rect>'
-                + t(x + 18, 102, code, 16, "teal", 700, MONO) + t(x + cw - 18, 102, dom, 14, "sub", 400, SANS, "end")
-                + t(x + 18, 154, big, 32, "text", 700, SANS, extra='letter-spacing="-.5"')
-                + "".join(t(x + 18, 186 + k * 20, ln, 14, "sub") for k, ln in enumerate(lines)))
-        b += rise(.2 + i * .15, tile)
-    return frame(1200, 256, b, "Cinq nouvelles études : OBSYN, CRVAN, HHPWR, NWSPP, EUSTX", [(600, 0, 200, "teal", .08)])
+    w, h = 1200, 300
+    b = bar(0, w, "NEWS <GO>  NOUVELLES ÉTUDES", "DÉC. 2026")
+    for i, (code, sec, val, what) in enumerate(LOG):
+        y = 78 + i * 46
+        b += flash(6, y - 30, w - 12, 44, 1 + i * 1.6, 8)
+        b += t(24, y, f"{i + 1:02d}", 17, "faint") + t(80, y, code, 20, "paper", 700) + t(210, y, sec, 17, "dim")
+        b += t(560, y, val, 22, "amber", 700, "end") + t(600, y, what, 18, "dim")
+    return screen(w, h, b, "Cinq nouvelles études : OBSYN, CRVAN, HHPWR, NWSPP, EUSTX")
 
 
-def button(label: str, sub: str, col: str) -> str:
-    b = (f'<rect x="1" y="1" width="268" height="54" rx="14" fill="{C["card"]}" stroke="{C[col]}" stroke-opacity=".5"/>'
-         + pulse_dot(26, 28, col, 4) + t(46, 25, label, 17, "text", 700) + t(46, 44, sub, 13, "sub", 400, MONO)
-         + f'<path d="M238 34l8-8M240 26h6v6" stroke="{C[col]}" stroke-width="1.8" stroke-linecap="round"/>')
-    return (f'<svg width="270" height="56" viewBox="0 0 270 56" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" '
-            f'aria-label="{esc(label)}"><rect width="270" height="56" rx="14" fill="{C["bg"]}"/>{b}</svg>\n')
+def key(num: str, label: str, sub: str, delay: float) -> str:
+    w, h = 280, 70
+    b = (f'<g><rect x="6" y="6" width="{w - 12}" height="{h - 16}" fill="{C["panel"]}" stroke="{C["amber"]}" stroke-width="1.5"/>'
+         f'<rect x="14" y="14" width="44" height="38" fill="{C["amber"]}"/>' + t(36, 40, num, 18, "bg", 700, "middle")
+         + t(72, 32, label, 18, "paper", 700) + t(72, 52, sub, 14, "dim")
+         + f'<animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 4;0 0" keyTimes="0;.9;.94;1" '
+           f'dur="6s" begin="{delay}s" repeatCount="indefinite"/></g>'
+         f'<rect x="6" y="{h - 8}" width="{w - 12}" height="4" fill="{C["faint"]}"/>')
+    return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" '
+            f'aria-label="{esc(label)}"><rect width="{w}" height="{h}" fill="{C["bg"]}"/>{b}</svg>\n')
 
-
-PROJECTS = {
-    "crdpd": ("CRDPD", "PD & IFRS 9", ["Scorecard WoE/IV face à LightGBM sur 307 511 dossiers", "Home Credit, puis moteur de staging IFRS 9 et ECL."],
-              "×2,3", "défaut Stage 2 vs Stage 1", ["Scorecard", "LightGBM", "IFRS 9"], "teal"),
-    "mrvar": ("MRVAR", "VaR & ES Bâle", ["Cinq moteurs de VaR et d'ES backtestés sur 22 ans", "de prix : Kupiec, Christoffersen, Acerbi."],
-              "−10 %", "de capital, jamais en zone rouge", ["VaR", "ES", "Backtest"], "teal"),
-    "bsste": ("BSSTE", "Stress test bancaire", ["Call Reports FDIC et 588 faillites : alerte précoce", "à 8 trimestres et choc de taux de +300 pb."],
-              "0,86", "AUC hors-temps", ["FDIC", "Survie", "Stress"], "teal"),
-    "amlgm": ("AMLGM", "LCB-FT sur graphe", ["5 M de virements : motifs de blanchiment et GraphSAGE", "face aux règles à seuil des banques."],
-              "−88 %", "de fausses alertes", ["Graphe", "GraphSAGE", "LCB-FT"], "teal"),
-    "lgdif": ("LGDIF", "LGD & recouvrement", ["LGD bimodale sur 5 627 prêts en défaut, validation", "hors-temps et stress-test des provisions."],
-              "0,065", "MAE hors-temps", ["ZOIB", "LGD", "ECL"], "teal"),
-    "lsfb": ("LSFB", "Langue des signes live", ["Reconnaissance en temps réel sur des signeurs jamais", "vus, avec une confiance calibrée."],
-             "52 %", "top-1 sur 250 signes", ["PyTorch", "MediaPipe", "Live"], "teal"),
-}
 
 if __name__ == "__main__":
-    files = {"hero.svg": hero(), "hub.svg": hub(), "latest.svg": latest(),
-             "section-studies.svg": section("01", "Études de référence", "Risque de crédit, de marché et conformité"),
-             "section-hub.svg": section("02", "Le DataScience Hub", "68 dépôts, chacun testé et reproductible"),
-             "section-contact.svg": section("03", "Me contacter", "Ouvert aux postes risque, validation et data science"),
-             "btn-portfolio.svg": button("Portfolio", "elmas.solutions", "teal"),
-             "btn-linkedin.svg": button("LinkedIn", "in/elmas-dev", "teal"),
-             "btn-email.svg": button("Email", "me contacter", "teal"),
-             "btn-hub.svg": button("DataScience Hub", "68 études", "teal"),
-             **{f"card-{k}.svg": project(*v) for k, v in PROJECTS.items()}}
+    files = {"hero.svg": hero(), "tape.svg": tape(), "hub.svg": heatmap(), "latest.svg": latest(),
+             "key-portfolio.svg": key("F1", "PORTFOLIO", "elmas.solutions", 0),
+             "key-linkedin.svg": key("F2", "LINKEDIN", "in/elmas-dev", 1.5),
+             "key-email.svg": key("F3", "EMAIL", "me contacter", 3),
+             "key-hub.svg": key("F4", "HUB", "68 études", 4.5),
+             **{f"card-{k}.svg": card(*v) for k, v in CARDS.items()}}
+    for p in OUT.glob("*.svg"):
+        p.unlink()
     for name, content in files.items():
         (OUT / name).write_text(content, encoding="utf-8")
     print("ok", len(files))
